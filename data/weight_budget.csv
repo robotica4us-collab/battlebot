@@ -1,5 +1,5 @@
 item,grams
-"Chassis UHMW incl. arms (plain rectangles), rails, corner block, rib, battery bay; no bosses, no chamfers (CAD)",216.5
+"Chassis UHMW incl. arms (plain rectangles), rails, corner block, rib, battery bay; no bosses, no chamfers (CAD)",218.0
 Lid Ti-6Al-4V 0.063in (CAD x 4.43; SendCutSend laser-cut flat),79.3
 Drum 7075-T6 (CAD x 2.81),303.3
 Impactors AR500 x2 (CAD x 7.85),102.0
@@ -30,6 +30,6 @@ Guard spacers O6.5 x O3.2 x 3.5 steel x8 (CAD 0.69 g each),5.5
 M2.5x16 pulley screws x4 (est 0.5 g),2.0
 Ti-6Al-4V bent guard 0.040in (CAD x 4.43; SendCutSend laser-cut flat, bent in-house; one strip wrapped around rear and both wheels),60.9
 Wire/connectors allowance,35.0
-TOTAL,1270.6
+TOTAL,1272.1
 NHRL 3 lb limit,1361
-Margin,90.4 (6.6%)
+Margin,88.9 (6.5%)

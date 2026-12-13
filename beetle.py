@@ -106,7 +106,8 @@ body = body.cut(cylx(6.0,wx0,wlen,YM,WM_Z))
 WM_HX0 = -72.0   # 2026-12-13 DFM fix: the 4 O4.5 mount holes start OUTSIDE the stock on the -X side (the two at y=YM+8 sit beyond the wheel pocket, so from x=-61 they were blind inside solid)
 for dy in (-8,8):
     for dz in (-8,8): body = body.cut(cylx(2.25,WM_HX0,(RIB_X0+RIB_T)-WM_HX0+1,YM+dy,WM_Z+dz))
-body = body.cut(box(-49,43,6.5,14.5,9,H))                    # belt notch in front wall (open to top)
+notch_cut = box(-49,43,6.5,14.5,9,H)
+body = body.cut(notch_cut)                    # belt notch in front wall (open to top)
 if os.environ.get("SS_NOSHAFT","0")!="1": body = body.cut(cylx(SHAFT_D/2+0.05,-80,(80 if os.environ.get("SS_NOPX","0")!="1" else 45)+80,YD,ZD))           # drum shaft hole through arms (side-on)
 for (x,y) in LS:                                               # heat-set M3 insert bores
     body = body.cut(cylz(INS_D/2,H-BORE_DEEP,BORE_DEEP+1,x,y))
@@ -127,14 +128,40 @@ def g_exit(nm_,pt_):
 GPATH=[]; GDB=[]
 for (nm_,sx_,z_,pt_,n_) in guard_pts():
     te=g_exit(nm_,pt_); GPATH.append(te)
-    if os.environ.get("SS_NOGH","0")!="1": body = body.cut(cyl_n(pt_,n_,z_,GHOLE_D/2,-(te+1.0),1.0))
+    if os.environ.get("SS_GHOLES","0")=="1": body = body.cut(cyl_n(pt_,n_,z_,GHOLE_D/2,-(te+1.0),1.0))   # 2026-12-13 hand holes: guard bolt holes are hand-drilled, NOT in the machining chassis
     # hex nut trap (6.1 AF so the nut corners clear 1/8 in corner radii) cut along the bolt axis from the exit side, seat square to the bolt
     db_ = -max(3.0, te-6.0)
     pl_ = cq.Plane(origin=(pt_[0]+n_[0]*(-(te+1.5)),pt_[1]+n_[1]*(-(te+1.5)),z_),xDir=(0,0,1),normal=(n_[0],n_[1],0))
-    if os.environ.get("SS_NOGH","0")!="1": body = body.cut(cq.Workplane(pl_).polygon(6,6.1/0.8660254).extrude(db_+(te+1.5)))
+    if os.environ.get("SS_GHOLES","0")=="1": body = body.cut(cq.Workplane(pl_).polygon(6,6.1/0.8660254).extrude(db_+(te+1.5)))
     GDB.append(db_)
 GBOSS_VOID=[]
-chassis = body.clean()
+# 2026-12-13 hand-holes: the guard bolt holes + hex nut traps are hand-drilled; build a fit-reference copy WITH them (assembly only)
+fit = body
+for (nm_,sx_,z_,pt_,n_) in guard_pts():
+    te=g_exit(nm_,pt_)
+    fit = fit.cut(cyl_n(pt_,n_,z_,GHOLE_D/2,-(te+1.0),1.0))
+    db_ = -max(3.0, te-6.0)
+    pl_ = cq.Plane(origin=(pt_[0]+n_[0]*(-(te+1.5)),pt_[1]+n_[1]*(-(te+1.5)),z_),xDir=(0,0,1),normal=(n_[0],n_[1],0))
+    fit = fit.cut(cq.Workplane(pl_).polygon(6,6.1/0.8660254).extrude(db_+(te+1.5)))
+chassis_fit = fit.clean()
+# 2026-12-13: round the sharp internal vertical corners (R3.2 = 1/4 in end mill): belt-notch back-left corner, rib / front-wall corner below the notch floor, receiver-rail / right-wall corners
+SHARP=[(-49.0,43.0,6.5,H),(-34.5,44.0,FLOOR,6.5),(49.0,-34.0,FLOOR,7.2),(49.0,-15.0,FLOOR,7.2)]
+SHARP_DONE=[]
+for tgt,lab in ((body,"mach"),(chassis_fit,"fit")):
+    for (x_,y_,z0_,z1_) in SHARP:
+        try:
+            tgt = tgt.edges(cq.selectors.BoxSelector((x_-0.3,y_-0.3,z0_+0.2),(x_+0.3,y_+0.3,z1_-0.2))).edges("|Z").fillet(3.2); SHARP_DONE.append((lab,x_,y_,"ok"))
+        except Exception as e: SHARP_DONE.append((lab,x_,y_,"FAIL "+str(e)[:50]))
+    if lab=="mach": body=tgt
+    else: chassis_fit=tgt.clean()
+print("sharp-corner fillets:",SHARP_DONE)
+# belt-notch back-left corner (-49, 43): the notch back wall is only 2 mm wide (wheel-pocket R5 corner cuts it), so a fillet fails; union an R3.2 quarter-round instead
+def notch_round(tgt):
+    R_=3.2
+    q = box(-49.0,43.0,6.5,R_,R_,H-6.5).cut(cylz(R_,6.0,H-6.0+1,-49.0+R_,43.0+R_))
+    return tgt.union(q)
+body = notch_round(body); chassis_fit = notch_round(chassis_fit)
+chassis = body.clean(); chassis_fit = chassis_fit.clean()
 
 # ================= LID: Ti-6Al-4V 0.063 in =================
 def lid_blank(csk=False):
@@ -351,7 +378,7 @@ _h("corner_relief_O6","corner relief O6.35",(RIB_X0+RIB_T,43.0,20.0),(0,0,1),3.1
 for k_,(nm_,sx_,z_,pt_,n_) in enumerate(guard_pts()):
     _h("guard_hole_%s_%s_z%.1f"%(nm_,"R" if sx_>0 else "L",z_),"guard through-bolt O3.4 (45 deg face normal)",(pt_[0]-n_[0]*1.0,pt_[1]-n_[1]*1.0,z_),(n_[0],n_[1],0),GHOLE_D/2)
 json.dump(HOLES,open(P(OUT,"holes.json"),"w"),indent=1)
-exp(chassis,"chassis_uhmw.step"); exp(lid,"lid_ti64_0p063in.step"); exp(drum,"drum_7075.step"); exp(imp1.translate((-ix0-IMP_L/2,0,0)),"impactor_ar500.step"); exp(shaft,"drum_shaft_8mm.step")
+exp(chassis,"chassis_uhmw.step"); exp(chassis_fit,"chassis_uhmw_fit_reference_handholes.step"); exp(lid,"lid_ti64_0p063in.step"); exp(drum,"drum_7075.step"); exp(imp1.translate((-ix0-IMP_L/2,0,0)),"impactor_ar500.step"); exp(shaft,"drum_shaft_8mm.step")
 cq.exporters.export(lid_flat.section(LID_T/2),P(OUT,"lid_ti64_0p063in.dxf"))
 exp(guard,"guard_ti64_%s.step"%GUARD_TAG)
 import ezdxf
@@ -373,7 +400,8 @@ guard_dxf(P(OUT,"guard_ti64_%s_flat.dxf"%GUARD_TAG))
 print("flat length %.2f x %.2f mm"%(2*GFL["end"],GFL["width"]))
 mats = {}
 def add(name,w,mat): mats[name]=(w,mat)
-add("chassis",chassis,"uhmw"); add("lid",lid,"ti")
+add("chassis",chassis_fit,"uhmw")   # assembly shows the hand-drilled guard holes/traps + bolts for fit reference; chassis_uhmw.step is machining-only
+add("lid",lid,"ti")
 add("drum",place(drum),"drum"); add("imp1",place(imp1),"steel"); add("imp2",place(imp2),"steel")
 add("drum_pulley",place(dpul),"drum"); add("shaft",place(shaft),"steel")
 for i,b in enumerate(brgs): add(f"bearing{i}",place(b),"steel")

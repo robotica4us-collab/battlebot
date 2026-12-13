@@ -146,3 +146,31 @@ Setups: chassis 5-6 (S1 top, S2 bottom, S3 +X, S4 -X, S5 left and right 45 deg).
 8 x M3 nyloc nut (5.5 AF x 4), 8 x M3 small washer (DIN 433, O6 x 0.5), 4 x ISO 7380 M3x20 + 4 x M3x16 (replaces 8 x M3x6), 8 x spacer O6.5 x O3.2 x 3.5 (steel or aluminium, turn from bar). Heat-set inserts 12 -> 4.
 - Nut seat note: in the model the nut sits square to the bolt in its trap; the guard-side load path is the clamp of the spacer on the UHMW face and the washer on the trap floor (3.0 mm UHMW at the front, 7.5 mm at the rear).
 
+
+## 2026-12-13 hand-drilled guard holes (Cosmo: "These will be added by hand. But the motor mount holes will be done with side setups.")
+- **Machining chassis = chassis_uhmw.step / beetle_chassis_uhmw.steve: NO guard bolt holes and NO hex nut traps.** The 8 guard through-bolt holes on the 45 deg faces and their nut traps are removed from the machining model; Cosmo drills and cuts them by hand.
+- **Fit reference only:** beetle_drum_assembly.step / .steve still show the guard bolts, spacers, washers and nyloc nuts, and use a chassis WITH the hand holes (chassis_uhmw_fit_reference_handholes.step, not for TCS). Do not send the fit-reference file to TCS.
+- Weapon-motor mount holes (O12 pilot + 4x O4.5) and the drum shaft holes (O8.05) stay as side-drilled holes, unchanged.
+
+### Hand-drill / hand-fit layout (chassis coordinates, mm; origin at body centre, +Y = drum/front, z from the bottom)
+| Hole | Side | z | Entry point on the 45 deg face (x, y) | Drill direction (inward) | Drill | Path to exit |
+|---|---|---|---|---|---|---|
+| rear | R | 11.5 | (58.54, -46.46) | (-0.707, +0.707) | O3.4 | 13.5 (exits into the cavity, x=49 wall) |
+| rear | R | 24.0 | (58.54, -46.46) | (-0.707, +0.707) | O3.4 | 13.5 |
+| rear | L | 11.5 | (-58.54, -46.46) | (+0.707, +0.707) | O3.4 | 13.5 |
+| rear | L | 24.0 | (-58.54, -46.46) | (+0.707, +0.707) | O3.4 | 13.5 |
+| front | R | 17.4 | (66.75, 38.25) | (-0.707, -0.707) | O3.4 | 6.0 (exits into the wheel-pocket ceiling, y=34) |
+| front | R | 33.0 | (66.75, 38.25) | (-0.707, -0.707) | O3.4 | 6.0 |
+| front | L | 17.4 | (-66.75, 38.25) | (+0.707, -0.707) | O3.4 | 6.0 |
+| front | L | 33.0 | (-66.75, 38.25) | (+0.707, -0.707) | O3.4 | 6.0 |
+
+Along the 45 deg face the holes sit at s = 5.0 (rear) and s = 4.6 (front) from the face's inner end (G_SREAR / G_SFRONT in beetle.py); the guard flat-pattern holes follow the same positions (guard DXF unchanged).
+
+Nut traps (cut by hand from the exit side, along the bolt axis, floor square to the bolt):
+- Size: hexagon **6.1 mm across flats** (nut 5.5 AF; 6.1 gives clearance).
+- Rear traps: cut from the cavity side (x = +-49 wall), **7.5 mm deep** along the axis; the trap floor is 6.0 mm in from the cavity-side exit face, i.e. 7.5 mm from the outside face point.
+- Front traps: cut from the wheel-pocket ceiling (y = 34), **4.5 mm deep** along the axis; the trap floor is 3.0 mm from the outside face point (3.0 mm UHMW under the washer).
+- Stack in the trap: DIN 433 small washer (O6 x 0.5) on the floor, then M3 nyloc nut (5.5 AF x 4).
+- Loose spacer O6.5 x 3.5 between guard and chassis face; screws ISO 7380 M3x20 (rear) and M3x16 (front).
+
+Sharp internal vertical corners fixed (R3.2, 1/4 in end mill): belt-notch back-left corner at the left arm / front wall (-49, 43), z 6.5..38 (an R3.2 quarter-round was added because the notch back wall is only 2 mm wide there, where the wheel-pocket R5 corner cuts it); rib / front-wall corner (-34.5, 44) below the notch floor z 3.2..6.5; receiver-rail / right cavity wall corners (49, -34) and (49, -15), z 3.2..7.2. A scan of all vertical edges found no other sharp concave corners (the two 135 deg edges at (+-61, 44) are convex outer corners).

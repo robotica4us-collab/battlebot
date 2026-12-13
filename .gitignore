@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+stl/
+stage_L*/
+ss_*/
+trial_*/
+out_files/stl/
+*.log
+.env
+*.key
+*.pem
+*.dpapi
+*.pin
+control.json

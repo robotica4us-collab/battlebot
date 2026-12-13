@@ -1,0 +1,26 @@
+{
+ "4S nominal": {
+  "drum_rpm_noload": 13320,
+  "drum_rpm_at_90pct": 11988,
+  "tip_speed_mps": 35.2,
+  "energy_J": 129.7,
+  "spinup_to_90pct_s": 0.49
+ },
+ "4S full": {
+  "drum_rpm_noload": 15120,
+  "drum_rpm_at_90pct": 13608,
+  "tip_speed_mps": 39.9,
+  "energy_J": 167.1,
+  "spinup_to_90pct_s": 0.55
+ },
+ "inputs": {
+  "J_kgm2": 0.000164597188861315,
+  "tip_radius_mm": 28.0,
+  "kv": 1800,
+  "ratio": "18T:36T (2:1)",
+  "Kt": 0.00531,
+  "R_assumed_ohm": 0.05,
+  "I_limit_A": 45.0,
+  "belt_eff": 0.9
+ }
+}

@@ -1,0 +1,452 @@
+[
+ {
+  "name": "wm_mount_y-8_z-8",
+  "group": "weapon motor mount O4.5",
+  "p0": [
+   -50.0,
+   19.564032801597442,
+   9.399999999999999
+  ],
+  "u": [
+   1,
+   0,
+   0
+  ],
+  "r": 2.25
+ },
+ {
+  "name": "wm_mount_y-8_z+8",
+  "group": "weapon motor mount O4.5",
+  "p0": [
+   -50.0,
+   19.564032801597442,
+   25.4
+  ],
+  "u": [
+   1,
+   0,
+   0
+  ],
+  "r": 2.25
+ },
+ {
+  "name": "wm_mount_y+8_z-8",
+  "group": "weapon motor mount O4.5",
+  "p0": [
+   -50.0,
+   35.56403280159744,
+   9.399999999999999
+  ],
+  "u": [
+   1,
+   0,
+   0
+  ],
+  "r": 2.25
+ },
+ {
+  "name": "wm_mount_y+8_z+8",
+  "group": "weapon motor mount O4.5",
+  "p0": [
+   -50.0,
+   35.56403280159744,
+   25.4
+  ],
+  "u": [
+   1,
+   0,
+   0
+  ],
+  "r": 2.25
+ },
+ {
+  "name": "wm_pilot_O12",
+  "group": "weapon motor pilot O12",
+  "p0": [
+   -50.0,
+   27.564032801597442,
+   17.4
+  ],
+  "u": [
+   1,
+   0,
+   0
+  ],
+  "r": 6.0
+ },
+ {
+  "name": "gm_shaft_R",
+  "group": "gearmotor shaft O10",
+  "p0": [
+   52.5,
+   0,
+   19.0
+  ],
+  "u": [
+   1,
+   0,
+   0
+  ],
+  "r": 5.0
+ },
+ {
+  "name": "gm_mount_R_y-9_z-9",
+  "group": "gearmotor mount O3.4",
+  "p0": [
+   52.5,
+   -9,
+   10.0
+  ],
+  "u": [
+   1,
+   0,
+   0
+  ],
+  "r": 1.7
+ },
+ {
+  "name": "gm_mount_R_y-9_z+9",
+  "group": "gearmotor mount O3.4",
+  "p0": [
+   52.5,
+   -9,
+   28.0
+  ],
+  "u": [
+   1,
+   0,
+   0
+  ],
+  "r": 1.7
+ },
+ {
+  "name": "gm_mount_R_y+9_z-9",
+  "group": "gearmotor mount O3.4",
+  "p0": [
+   52.5,
+   9,
+   10.0
+  ],
+  "u": [
+   1,
+   0,
+   0
+  ],
+  "r": 1.7
+ },
+ {
+  "name": "gm_mount_R_y+9_z+9",
+  "group": "gearmotor mount O3.4",
+  "p0": [
+   52.5,
+   9,
+   28.0
+  ],
+  "u": [
+   1,
+   0,
+   0
+  ],
+  "r": 1.7
+ },
+ {
+  "name": "drum_shaft_arm_R",
+  "group": "drum shaft hole O8.05",
+  "p0": [
+   55.0,
+   90.0,
+   31.0
+  ],
+  "u": [
+   1,
+   0,
+   0
+  ],
+  "r": 4.05
+ },
+ {
+  "name": "gm_shaft_L",
+  "group": "gearmotor shaft O10",
+  "p0": [
+   -52.5,
+   0,
+   19.0
+  ],
+  "u": [
+   1,
+   0,
+   0
+  ],
+  "r": 5.0
+ },
+ {
+  "name": "gm_mount_L_y-9_z-9",
+  "group": "gearmotor mount O3.4",
+  "p0": [
+   -52.5,
+   -9,
+   10.0
+  ],
+  "u": [
+   1,
+   0,
+   0
+  ],
+  "r": 1.7
+ },
+ {
+  "name": "gm_mount_L_y-9_z+9",
+  "group": "gearmotor mount O3.4",
+  "p0": [
+   -52.5,
+   -9,
+   28.0
+  ],
+  "u": [
+   1,
+   0,
+   0
+  ],
+  "r": 1.7
+ },
+ {
+  "name": "gm_mount_L_y+9_z-9",
+  "group": "gearmotor mount O3.4",
+  "p0": [
+   -52.5,
+   9,
+   10.0
+  ],
+  "u": [
+   1,
+   0,
+   0
+  ],
+  "r": 1.7
+ },
+ {
+  "name": "gm_mount_L_y+9_z+9",
+  "group": "gearmotor mount O3.4",
+  "p0": [
+   -52.5,
+   9,
+   28.0
+  ],
+  "u": [
+   1,
+   0,
+   0
+  ],
+  "r": 1.7
+ },
+ {
+  "name": "drum_shaft_arm_L",
+  "group": "drum shaft hole O8.05",
+  "p0": [
+   -55.0,
+   90.0,
+   31.0
+  ],
+  "u": [
+   1,
+   0,
+   0
+  ],
+  "r": 4.05
+ },
+ {
+  "name": "lid_insert_0",
+  "group": "lid insert O4.0 x 11.5 (insert 5.5 at top)",
+  "p0": [
+   -55.5,
+   -39.5,
+   32.5
+  ],
+  "u": [
+   0,
+   0,
+   1
+  ],
+  "r": 2.0
+ },
+ {
+  "name": "lid_insert_1",
+  "group": "lid insert O4.0 x 11.5 (insert 5.5 at top)",
+  "p0": [
+   55.5,
+   -39.5,
+   32.5
+  ],
+  "u": [
+   0,
+   0,
+   1
+  ],
+  "r": 2.0
+ },
+ {
+  "name": "lid_insert_2",
+  "group": "lid insert O4.0 x 11.5 (insert 5.5 at top)",
+  "p0": [
+   42.0,
+   37.0,
+   32.5
+  ],
+  "u": [
+   0,
+   0,
+   1
+  ],
+  "r": 2.0
+ },
+ {
+  "name": "lid_insert_3",
+  "group": "lid insert O4.0 x 11.5 (insert 5.5 at top)",
+  "p0": [
+   0.0,
+   -18.0,
+   32.5
+  ],
+  "u": [
+   0,
+   0,
+   1
+  ],
+  "r": 2.0
+ },
+ {
+  "name": "corner_relief_O6",
+  "group": "corner relief O6.35",
+  "p0": [
+   -28.5,
+   43.0,
+   20.0
+  ],
+  "u": [
+   0,
+   0,
+   1
+  ],
+  "r": 3.175
+ },
+ {
+  "name": "guard_hole_rear_R_z11.5",
+  "group": "guard through-bolt O3.4 (45 deg face normal)",
+  "p0": [
+   57.82842712474619,
+   -45.757359312880716,
+   11.5
+  ],
+  "u": [
+   0.7071067811865476,
+   -0.7071067811865476,
+   0
+  ],
+  "r": 1.7
+ },
+ {
+  "name": "guard_hole_rear_R_z24.0",
+  "group": "guard through-bolt O3.4 (45 deg face normal)",
+  "p0": [
+   57.82842712474619,
+   -45.757359312880716,
+   24.0
+  ],
+  "u": [
+   0.7071067811865476,
+   -0.7071067811865476,
+   0
+  ],
+  "r": 1.7
+ },
+ {
+  "name": "guard_hole_front_R_z17.4",
+  "group": "guard through-bolt O3.4 (45 deg face normal)",
+  "p0": [
+   66.04020202535533,
+   37.54558441227157,
+   17.4
+  ],
+  "u": [
+   0.7071067811865476,
+   0.7071067811865476,
+   0
+  ],
+  "r": 1.7
+ },
+ {
+  "name": "guard_hole_front_R_z33.0",
+  "group": "guard through-bolt O3.4 (45 deg face normal)",
+  "p0": [
+   66.04020202535533,
+   37.54558441227157,
+   33.0
+  ],
+  "u": [
+   0.7071067811865476,
+   0.7071067811865476,
+   0
+  ],
+  "r": 1.7
+ },
+ {
+  "name": "guard_hole_rear_L_z11.5",
+  "group": "guard through-bolt O3.4 (45 deg face normal)",
+  "p0": [
+   -57.82842712474619,
+   -45.757359312880716,
+   11.5
+  ],
+  "u": [
+   -0.7071067811865476,
+   -0.7071067811865476,
+   0
+  ],
+  "r": 1.7
+ },
+ {
+  "name": "guard_hole_rear_L_z24.0",
+  "group": "guard through-bolt O3.4 (45 deg face normal)",
+  "p0": [
+   -57.82842712474619,
+   -45.757359312880716,
+   24.0
+  ],
+  "u": [
+   -0.7071067811865476,
+   -0.7071067811865476,
+   0
+  ],
+  "r": 1.7
+ },
+ {
+  "name": "guard_hole_front_L_z17.4",
+  "group": "guard through-bolt O3.4 (45 deg face normal)",
+  "p0": [
+   -66.04020202535533,
+   37.54558441227157,
+   17.4
+  ],
+  "u": [
+   -0.7071067811865476,
+   0.7071067811865476,
+   0
+  ],
+  "r": 1.7
+ },
+ {
+  "name": "guard_hole_front_L_z33.0",
+  "group": "guard through-bolt O3.4 (45 deg face normal)",
+  "p0": [
+   -66.04020202535533,
+   37.54558441227157,
+   33.0
+  ],
+  "u": [
+   -0.7071067811865476,
+   0.7071067811865476,
+   0
+  ],
+  "r": 1.7
+ }
+]

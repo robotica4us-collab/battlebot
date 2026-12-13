@@ -1,0 +1,30 @@
+item,grams
+"Chassis UHMW incl. arms, rails, corner block, rib (CAD x 0.94)",219.4
+Lid Ti-6Al-4V 0.063in (CAD x 4.43),79.3
+Drum 7075-T6 (CAD x 2.81),303.3
+Impactors AR500 x2 (CAD x 7.85),102.0
+Impactor screws M4x10 x6 (CAD),13.2
+Drum shaft O8 x 133 steel (CAD),52.4
+Pulley 36T H3M aluminium (CAD x 2.70),23.8
+Pulley 18T H3M aluminium (CAD x 2.70),6.0
+Gearmotors x2 (Repeat spec 42 g),84.0
+Weapon motor 2836 (Repeat spec),89.0
+Drive ESC,15.0
+Weapon ESC,10.0
+Receiver Flysky FS2A (owned),0.9
+Switch,5.0
+Wheels pair,21.0
+Clamp hubs pair,15.0
+Battery 4S 450,61.0
+Belt 210-3M (est),5.0
+608 bearings x2 (typ 12 g each),24.0
+Set-screw locking rings x2 (est),8.0
+Thrust washers x2 (est),2.0
+Lid screws ISO 7380 M3x6 x4 (est 0.35 g),1.4
+Heat-set M3 brass inserts x4 (est 0.2 g),0.8
+M3x10 screws x12 gearmotor + weapon motor (est 0.5 g),6.0
+M2.5x16 pulley screws x4 (est 0.5 g),2.0
+Wire/connectors allowance,35.0
+TOTAL,1184.5
+NHRL 3 lb limit,1361
+Margin,176.5 (13%)

@@ -1,0 +1,32 @@
+line,item,qty,unit_price_usd,ext_usd,weight_g_each,weight_source,source,link,notes
+1,Repeat Compact 1806 Mk2 brushless planetary gearmotor (22.6:1; 1500 rpm @4S),2,50.00,100.00,42,product page spec,Repeat Robotics - not on JLCMC,https://repeat-robotics.com/products/repeat-compact-1806-mk2,6 mm hollow shaft; 4x M3 x18 mm pattern (pocket assumes 18 mm square - confirm vs Repeat STEP)
+2,Repeat 2836 brushless outrunner 1800kv (weapon),1,20.00,20.00,89,product page spec,Repeat Robotics - not on JLCMC,https://repeat-robotics.com/products/repeat-2836-brushless-motor,28 mm can x 36 mm; shaft dia not stated - confirm before choosing 18T pulley bore
+3,AM32 Dual Brushless Drive ESC,1,45.00,45.00,15,store shipping weight,Repeat Robotics - not on JLCMC,https://repeat-robotics.com/products/repeat-am32-dual-brushless-drive-esc,drives both gearmotors
+4,Readytosky 45A BLHeli_S beetle spinner ESC,1,15.00,15.00,10,store shipping weight,Repeat Robotics - not on JLCMC,https://repeat-robotics.com/products/readytosky-45a-blheli_s-beetle-weapon-esc,weapon ESC
+5,Flysky FS2A 4CH receiver (AFHDS 2A; PWM output; failsafe; 3.3-10 V supply; 11 x 25 mm; 0.9 g),1,0.00,0.00,0.9,Cosmo spec (height not given; ~5 mm assumed in CAD),owned by Cosmo,n/a,"already owned; set failsafe: loss of signal = drive neutral, weapon off; test before every event; confirm PWM channels plug into AM32 dual drive ESC and weapon ESC signal inputs"
+6,FingerTech power switch,1,9.00,9.00,5,store shipping weight,Repeat Robotics - not on JLCMC,https://repeat-robotics.com/products/fingertech-switch,master cutoff; hex-key access hole in lid
+7,Repeat Rubber Flex Wheels 1.75in 30A (pair),1,6.50,6.50,21,product page spec (pair),Repeat Robotics - not on JLCMC,https://repeat-robotics.com/products/rubber-wheel-1-75,44.45 dia x 10.2 mm; pocket sized to this
+8,Repeat Gold Clamp Hub 6 mm (2 pack),1,10.00,10.00,15,store shipping weight (pack),Repeat Robotics - not on JLCMC,https://repeat-robotics.com/products/repeat-gold-clamp-hub-2pcs,mates wheel to 6 mm gearmotor shaft
+9,GNB 4S 650 mAh 120C LiHV LiPo XT30,1,21.99 CAD (~15.5 USD),~15.50,70,listing spec (Rotor Village; Gaoneng lists 74 g),Rotor Village - not on JLCMC,https://rotorvillage.ca/gnb-650mah-4s-120c-hv-lipo-xt30/,"63x30x21 mm (LxWxH), laid as 63 x 21 footprint x 30 tall; 120C continuous = 78 A vs 36 A for the old 450 80C; LiHV 15.2 V nominal, 17.4 V full charge; replaces GNB 4S 450 80C"
+10,608ZZ bearing 8x22x7 double shielded,2,from 0.0965 (needs browser for exact),,12 typ,CAD/est,JLCMC,https://jlcmc.com/product/b/C15/BR8364/deep-groove-ball-bearing-double-side-with-dust-cover,see jlcmc_purchase_list.csv line 1
+11,"H3M 36T pulley 9 mm belt, bore 10 (drum)",1,from 0.7002 (needs browser),,23.8,CAD/est,JLCMC,https://jlcmc.com/product/s/C03/CBYA/timing-belt-pulley-high-torque-arc-teeth-h3m-3.0,line 2; bolts to drum with 4x M2.5x16
+12,H3M 18T pulley 9 mm belt (motor),1,from 0.7002 (needs browser),,6.0,CAD/est,JLCMC,https://jlcmc.com/product/s/C03/CBYA/timing-belt-pulley-high-torque-arc-teeth-h3m-3.0,line 3; bore to motor shaft
+13,H3M belt 210-3M x 9 mm,1,from 0.3122 (needs browser),,5,CAD/est,JLCMC,https://jlcmc.com/product/s/C02/CDYA/timing-belts-h3m-3.0-h5m-5.0-h8m-8.0,line 4
+14,FGDB-N1-D8-T5 set-screw locking ring bore 8,2,0.7579,,4,CAD/est,JLCMC,https://jlcmc.com/product/s/F07/FGDB/locking-ring-set-screw-locking-compact,"line 5; plain shaft, no grooves"
+15,BWYS-8 thrust gasket 8 mm,2,0.1231,,1,CAD/est,JLCMC,https://jlcmc.com/product/s/B01/BWYS/thrust-gasket,line 6
+16,ELDC-J9D-M4-L10 DIN 912 M4x10,6,0.0083,,2.2,CAD/est,JLCMC,https://jlcmc.com/product/s/E02/ELDC/din-912-hex-socket-cap-screw,line 7; impactors
+17,EDLG-S1-M3-L6 ISO 7380 button head M3x6,4,0.0035,,0.35,CAD/est,JLCMC,https://jlcmc.com/product/s/E02/EDLG/iso-7380-hex-socket-button-head-screw,"lid only: 4 screws (guard uses through-bolts, lines 27-30)"
+18,EMLZ-M3-L5.5 heat-set brass insert M3,4,0.0149,,0.2,CAD/est,JLCMC,https://jlcmc.com/product/s/E04/EMLZ/Heat-Set-Threaded-Inserts-Brass,line 9; 4 lid only (guard inserts removed 2026-12-13: through-bolts + nyloc)
+19,DIN 912 M3x10,12,from 0.0071 (needs browser),,0.5,CAD/est,JLCMC,https://jlcmc.com/product/s/E02/ELDC/din-912-hex-socket-cap-screw,line 10; motor mounts
+20,M2.5x16 screw,4,from 0.0071 (needs browser),,0.5,CAD/est,JLCMC,https://jlcmc.com/product/s/E02/ELDC/din-912-hex-socket-cap-screw,line 11; pulley
+21,UHMW-PE block about 6.0 x 6.75 x 2.25 in (chassis incl. arms),1,shop stock,,216 (CAD),CAD,shop stock - not on JLCMC (checked),-,
+22,"Ti-6Al-4V Gr5 flat, SendCutSend laser cut: lid 0.063 in (blank 5.4 x 3.8 in) + guard 0.040 in (flat strip 339.6 x 40 mm; SCS does not bend Gr5, bent in-house)",1,SendCutSend instant quote on upload (not read),,,79 lid + 61 guard (CAD),CAD,SendCutSend (titanium source) - not on JLCMC,-,"SCS cut tolerance +/-.005 in; guard warm-form recommended, inside bend radius 4.5 t = 4.57 mm"
+23,7075-T6 round bar 2.0 in dia x 4.6 in (drum),1,shop stock,,303 (CAD),CAD,shop stock - not on JLCMC (checked),-,
+24,"AR500 bar 12 x 8 mm, 2 x 76 mm blanks",2,shop stock,,51 each (CAD),CAD,shop stock - not on JLCMC (checked),-,
+25,"4140 pre-hard bar 3/8 in dia x 5.5 in (shaft blank, turned to O8 h7 x 133)",1,shop stock,,52 (CAD),CAD,shop stock - not on JLCMC (checked),-,
+26,Wire / XT30 / bullets / tape allowance,1,-,,35,allowance,-,-,
+27,"M3 ISO 7380 button head screw x 20 mm (guard, rear)",4,part number to be picked on JLCMC; price not read,,1.4,est,JLCMC (not picked),,"guard through-bolt, rear z 11.5 and 24.0"
+28,"M3 ISO 7380 button head screw x 16 mm (guard, front)",4,part number to be picked on JLCMC; price not read,,1.2,est,JLCMC (not picked),,"guard through-bolt, front z 17.4 and 33.0"
+29,M3 nyloc nut (5.5 AF x 4 mm),8,part number to be picked on JLCMC; price not read,,0.3,est,JLCMC (not picked),,guard; sits in hex trap 6.1 AF in the UHMW
+30,M3 small washer DIN 433 (O3.2 x O6 x 0.5),8,part number to be picked on JLCMC; price not read,,0.1,est,JLCMC (not picked),,guard; between nut and trap floor
+31,"Guard spacer O6.5 x O3.2 x 3.5 mm (steel or aluminium, turned)",8,part number to be picked on JLCMC; price not read,,0.69,est,JLCMC (not picked),,loose; sets the 3.5 mm gap between Ti and UHMW

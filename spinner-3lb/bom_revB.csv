@@ -1,0 +1,20 @@
+line,item,qty,unit_usd,ext_usd,weight_g_each,weight_ext_g,source,link,notes
+1,Repeat 2812 Beetleweight Battle Ready Hubmotor 800kv (weapon),1,75.00,75.00,195.6,195.6,Repeat Robotics,https://repeat-robotics.com/products/2812-beetleweight-battle-ready-hubmotor,kv unchanged / open
+2,Repeat Compact 1806 Mk2 gearmotor 22.6:1,4,50.00,200.00,42,168,Repeat Robotics,https://repeat-robotics.com/products/repeat-compact-1806-mk2,drive cost open
+3,AM32 Dual Brushless Drive ESC,2,45.00,90.00,15,30,Repeat Robotics,https://repeat-robotics.com/products/repeat-am32-dual-brushless-drive-esc,
+4,Vortex 80A weapon ESC,1,35.00,35.00,20,20,Repeat Robotics,https://repeat-robotics.com/products/vortex-80a-esc-beetle-weapon-or-big-bot-drive,
+5,GNB 4S 650 mAh LiPo,1,15.50,15.50,70,70,Rotor Village,https://rotorvillage.ca/gnb-650mah-4s-120c-hv-lipo-xt30/,moved to front bay (laid flat)
+6,Flysky FS2A receiver,1,0,0,0.9,0.9,owned,-,
+7,FingerTech switch,1,9.00,9.00,5,5,Repeat Robotics,https://repeat-robotics.com/products/fingertech-switch,
+8,Repeat Rubber Flex Wheels 1.75 in (2 pack),2,6.50,13.00,21,42,Repeat Robotics,https://repeat-robotics.com/products/rubber-wheel-1-75,in wheel wells
+9,Repeat Gold Clamp Hub 6 mm (2 pack),2,10.00,20.00,15,30,Repeat Robotics,https://repeat-robotics.com/products/repeat-gold-clamp-hub-2pcs,
+10,Fasteners + M3 inserts (as rev A),1,~0.55,~0.55,20,20,JLCMC,https://jlcmc.com/product/s/E02/EDLG/iso-7380-hex-socket-button-head-screw,same as rev A
+11,"Drawn-cup needle roller bearing HK0810 (8 x 12 x 10), in blade hub",1,0.11,0.11,3.1,3.1,JLCMC BCWF-K-HK0810,https://jlcmc.com/product/s/C16/BCWF/drawn-cup-needle-roller-bearing-import-demostic-open-closed-type-without-seal,"limiting speed 17700 rpm grease (INA); runs on hardened 8 mm shaft"
+12,"Needle roller thrust bearing AXK0821 (8 x 21 x 2)",2,0.35,0.70,2,4,JLCMC BCWD-0821,https://jlcmc.com/product/s/C16/BCWD/thrust-needle-roller-bearing,"limiting speed 17800 rpm (INA); one for up loads, one for down loads"
+13,"Thrust washers AS0821 (8 x 21 x 1)",4,TBD,TBD,2,8,JLCMC / McMaster,https://jlcmc.com/product/s/C16/BCWD/thrust-needle-roller-bearing,washer source/price not confirmed
+14,"Hardened ground shaft 8 mm h6, ~81 mm, M8 thread top (replaces Repeat Ti shaft)",1,TBD,TBD,41.6,41.6,McMaster (not read),https://www.mcmaster.com/,"replaces rev A Repeat Ti shaft ($10, 13 g)"
+15,"Blade hub, hardened steel, turned (O21, pilot into blade bore)",1,shop,shop,28.7,28.7,shop stock,-,carries HK0810; bolts to blade with the 2x M5
+16,UHMW 1-1/2 in sheet chassis 6.5 x 6.5 in + 1/8 in lid,1,TBD,TBD,-,419.3,McMaster,-,chassis 364.5 + lid 54.8 (CAD)
+17,Ti-6Al-4V 0.187 blade 254 x 38,1,SCS quote,SCS quote,185.2,185.2,SendCutSend,https://sendcutsend.com/materials/titanium/,blade thickness open
+18,Wire / connectors allowance,1,-,-,35,35,-,-,
+,TOTAL,,,~459 + stock/shaft/washers,,1306,,,"1361 g limit -> ~55 g margin"

@@ -1,0 +1,331 @@
+import cadquery as cq, math, json, os
+os.makedirs('outc', exist_ok=True)
+IN = 25.4
+
+# Round chassis outer dimensions
+D_OUT = 198.0; R_OUT = D_OUT / 2.0        # 198.0 mm (7.795 in) UHMW OD
+WALL = 6.35; R_IN = R_OUT - WALL          # 92.65 mm inner wall radius
+H = 38.1; FLOOR = 4.2                     # 1.50 in stock, 4.2 mm (0.165 in) floor -> 33.9 mm internal height
+LID_T = 3.175                             # 0.125 in UHMW lid
+SKIRT_T = 3.0; SKIRT_Z0 = 4.0; SKIRT_H = 31.0  # TPU skirt OD 204.0 mm (8.03 in), 31 mm tall (Z=4..35)
+PIN_D = 0.125 * IN; PIN_L = 0.375 * IN; PIN_Z = 19.5   # 1/8 x 3/8 in Grade 2 Ti pins (8x)
+R12 = 0.260 * IN; R38 = 0.195 * IN; R14 = 0.130 * IN
+
+# Ground clearance 0.08 in (2.032 mm)
+WHEEL_D, WHEEL_T = 44.45, 10.2
+CLR = 0.080 * IN                          # 2.032 mm
+ZW = WHEEL_D / 2.0 - CLR                  # 20.193 mm
+YW = 42.0
+XWI = 45.0; XWO = XWI + WALL              # motor web inner 45.0, outer 51.35
+YWI = 18.5                                # wheel well inner Y boundary
+
+# Weapon boss + 2812 + blade + large needle bearing (JLCMC J-BCWE-K25X29X13: 25 x 29 x 13 mm)
+PAD_R = 25.4; PAD_TOP = 11.1
+MOT_Z0 = PAD_TOP; MOT_L = 1.375 * IN; MOT_R = 2.28 * IN / 2.0
+BLADE_T = 0.187 * IN; BLADE_L = 254.0; BLADE_W = 38.0
+ZB = MOT_Z0 + MOT_L                       # 46.025 mm
+
+def Bx(x0,y0,z0,dx,dy,dz): return cq.Workplane().box(dx,dy,dz,centered=False).translate((x0,y0,z0))
+def C(r,z0,h,x=0.0,y=0.0): return cq.Workplane().circle(r).extrude(h).translate((x,y,z0))
+def ring(ro,ri,z0,h): return C(ro,z0,h).cut(C(ri,z0-1,h+2))
+def cylx(r,x0,l,y,z): return cq.Workplane("YZ").circle(r).extrude(l).translate((x0,y,z))
+def rbox(x0,y0,z0,dx,dy,dz,r=0.8):
+    b = Bx(x0,y0,z0,dx,dy,dz)
+    try: b = b.edges("|Z").fillet(r)
+    except Exception: pass
+    return b
+
+# ---------------- CHASSIS ----------------
+ch = C(R_OUT, 0, H)
+P = C(R_IN, FLOOR, H)
+for sx in (-1, 1):
+    x0 = XWI if sx > 0 else -XWO
+    P = P.cut(Bx(x0, -R_OUT, FLOOR - 1, WALL, 2 * R_OUT, H + 2))
+    for sy in (-1, 1):
+        xw0 = XWO - 1 if sx > 0 else -R_OUT
+        yw0 = YWI - WALL if sy > 0 else -YWI
+        P = P.cut(Bx(xw0, yw0, FLOOR - 1, R_OUT - XWO + 1, WALL, H + 2))
+P = P.cut(C(PAD_R, FLOOR, PAD_TOP - FLOOR))
+ch = ch.cut(P)
+
+# Through-floor wheel slots lined up cleanly with web outer face (XWO), well inner Y (YWI), and circular wall (R_IN)
+for sx in (-1, 1):
+    for sy in (-1, 1):
+        x0 = XWO if sx > 0 else -R_OUT
+        y0 = YWI if sy > 0 else -R_OUT
+        slot = Bx(x0, y0, -1, R_OUT - XWO, R_OUT - YWI, H + 2).intersect(C(R_IN, -2, H + 4))
+        ch = ch.cut(slot)
+
+# Through-floor lightening slots in the two unused center side pockets (|X| in [58, 86], |Y| <= 5.5, 3/8" EM ends)
+for sx in (-1, 1):
+    lx0 = 58.0 if sx > 0 else -86.0
+    ls = Bx(lx0, -5.5, -1, 28.0, 11.0, FLOOR + 2)
+    try: ls = ls.edges("|Z").fillet(R38)
+    except Exception: pass
+    ch = ch.cut(ls)
+
+# Bracing ribs along X from weapon boss to motor webs (|X| = XWI)
+RIB_W = 8.0; RIB_TOP = FLOOR + 12.0
+for sx in (-1, 1):
+    x0 = MOT_R + 0.5 if sx > 0 else -XWI
+    ch = ch.union(Bx(x0, -RIB_W / 2.0, FLOOR, XWI - (MOT_R + 0.5), RIB_W, RIB_TOP - FLOOR))
+
+# Weapon phase wire floor channel: 6.6 mm wide (1/4" EM), 3.0 mm deep into boss pad (Z=8.1..11.1), running to -Y bay
+chan = Bx(-3.3, -32.0, PAD_TOP - 3.0, 6.6, 20.0, 4.0)
+try: chan = chan.edges("|Z").fillet(3.29)
+except Exception: pass
+ch = ch.cut(chan)
+
+# Round concave vertical corners (DFM: R38 on well/web/pocket corners, R14 on rib roots)
+cc = []
+for sx in (-1, 1):
+    for sy in (-1, 1):
+        cc += [((sx*XWO, sy*YWI, 4), R38), ((sx*XWO, sy*YWI, 22), R38)]
+        yc = math.sqrt(R_IN**2 - XWO**2)
+        cc += [((sx*XWO, sy*yc, 4), R38), ((sx*XWO, sy*yc, 22), R38)]
+        yci = math.sqrt(R_IN**2 - XWI**2)
+        cc += [((sx*XWI, sy*yci, 22), R38)]
+        cc += [((sx*XWO, sy*(YWI - WALL), 22), R38)]
+        yp = math.sqrt(R_IN**2 - (YWI - WALL)**2)
+        cc += [((sx*yp, sy*(YWI - WALL), 22), R38)]
+for sx in (-1, 1):
+    for y in (-4.0, 4.0):
+        cc.append(((sx*XWI, y, 14), R14))
+fil_ok = 0
+for p, r in cc:
+    try:
+        ch = ch.edges("|Z").edges(cq.selectors.NearestToPointSelector(p)).fillet(r)
+        fil_ok += 1
+    except Exception:
+        pass
+
+# Hub motor mount holes: O8 shaft through, 4x O4.5 on 18.5 mm square, countersunk from below
+ch = ch.cut(C(4.0, -1, PAD_TOP + 2))
+MPAT = 18.5 / 2.0
+for x, y in [(MPAT,MPAT),(-MPAT,MPAT),(MPAT,-MPAT),(-MPAT,-MPAT)]:
+    ch = ch.cut(C(4.5 / 2.0, -1, PAD_TOP + 2, x, y))
+    ch = ch.cut(cq.Workplane().circle(9.0/2.0).workplane(offset=(9.0-4.5)/2.0).circle(4.5/2.0).loft().translate((x,y,0)))
+
+# Lid M3 heat-set insert bores (6x O4.0 x 6.5 deep in outer wall)
+INS_ANG = [0, 75, 105, 180, 255, 285]
+INS_R = R_OUT - WALL / 2.0
+INS = [(INS_R * math.cos(math.radians(a)), INS_R * math.sin(math.radians(a))) for a in INS_ANG]
+for x, y in INS:
+    ch = ch.cut(C(2.0, H - 6.5, 7.0, x, y))
+
+# Drive gearmotor mounting: O10 shaft hole + 4x O3.4 on 18 mm square, COUNTERSUNK on wheel-well face (|X|=XWO)
+for sx in (-1, 1):
+    for sy in (-1, 1):
+        x0 = XWI - 1 if sx > 0 else -XWO - 1
+        ch = ch.cut(cylx(5.0, x0, WALL + 2, sy * YW, ZW))
+        for dy in (-9, 9):
+            for dz in (-9, 9):
+                ch = ch.cut(cylx(1.7, x0, WALL + 2, sy * YW + dy, ZW + dz))
+                if sx > 0:
+                    cs = cq.Workplane("YZ").circle(3.2).workplane(offset=-1.5).circle(1.7).loft().translate((XWO + 0.05, sy*YW + dy, ZW + dz))
+                else:
+                    cs = cq.Workplane("YZ").circle(3.2).workplane(offset=1.5).circle(1.7).loft().translate((-XWO - 0.05, sy*YW + dy, ZW + dz))
+                ch = ch.cut(cs)
+
+# Radial 1/8 in Titanium pin holes in UHMW outer wall (8x every 45 deg, offset 22.5 deg, Z=19.5, 6.2 mm deep)
+PIN_ANG = [22.5 + 45.0 * i for i in range(8)]
+for a in PIN_ANG:
+    rad = math.radians(a)
+    dir_v = (math.cos(rad), math.sin(rad), 0)
+    p0 = ((R_OUT - 6.2) * math.cos(rad), (R_OUT - 6.2) * math.sin(rad), PIN_Z)
+    hole = cq.Solid.makeCylinder(PIN_D / 2.0 + 0.02, 7.0, cq.Vector(*p0), cq.Vector(*dir_v))
+    ch = ch.cut(cq.Workplane(obj=hole))
+
+sols = ch.solids().vals()
+ch = cq.Workplane(obj=sols[0]) if len(sols) == 1 else ch
+print("chassis:", ch.val().ShapeType(), ch.val().isValid(), "solids:", len(sols), "fillets:", fil_ok, "/", len(cc))
+
+# ---------------- TPU SKIRT + 8x TI PINS ----------------
+skirt = ring(R_OUT + SKIRT_T, R_OUT, SKIRT_Z0, SKIRT_H)
+pins = []
+for a in PIN_ANG:
+    rad = math.radians(a)
+    dir_v = cq.Vector(math.cos(rad), math.sin(rad), 0)
+    p0 = cq.Vector((R_OUT - 6.2) * math.cos(rad), (R_OUT - 6.2) * math.sin(rad), PIN_Z)
+    hole = cq.Solid.makeCylinder(PIN_D / 2.0 + 0.05, SKIRT_T + 2.0, cq.Vector((R_OUT - 0.5)*math.cos(rad), (R_OUT - 0.5)*math.sin(rad), PIN_Z), dir_v)
+    skirt = skirt.cut(cq.Workplane(obj=hole))
+    pins.append(cq.Solid.makeCylinder(PIN_D / 2.0, PIN_L, p0, dir_v))
+pins_wp = cq.Workplane().newObject(pins)
+
+# ---------------- LID ----------------
+lid = C(R_OUT, H, LID_T)
+for sx in (-1, 1):
+    for sy in (-1, 1):
+        x0 = XWO - 1 if sx > 0 else -R_OUT - 1
+        y0 = YWI - 1 if sy > 0 else -R_OUT - 1
+        cut = Bx(x0, y0, H - 1, R_OUT - XWO + 2, R_OUT - YWI + 2, LID_T + 2).intersect(C(R_IN - 0.5, H - 2, LID_T + 4))
+        lid = lid.cut(cut)
+# Lightening cutouts over the two unused side pockets (keeps lid light & lets you inspect/vent)
+for sx in (-1, 1):
+    lx0 = 58.0 if sx > 0 else -86.0
+    ls = Bx(lx0, -5.5, H - 1, 28.0, 11.0, LID_T + 2)
+    try: ls = ls.edges("|Z").fillet(R38)
+    except Exception: pass
+    lid = lid.cut(ls)
+lid = lid.cut(C(33.0, H - 1, LID_T + 2))
+for x, y in INS:
+    lid = lid.cut(C(1.7, H - 1, LID_T + 2, x, y))
+SW = (0.0, -81.0)
+lid = lid.cut(C(6.35 / 2.0, H - 1, LID_T + 2, *SW))
+
+# ---------------- BLADE + LARGE NEEDLE BEARING (JLCMC J-BCWE-K25X29X13) + THRUST STACK ----------------
+hL, hW = BLADE_L / 2.0, BLADE_W / 2.0
+pts = [(-105, hW), (hL, hW), (hL, 2), (105, -hW), (-hL, -hW), (-hL, -2)]
+blade_flat = cq.Workplane().polyline(pts).close().extrude(BLADE_T)
+blade_flat = blade_flat.cut(C(26.0 / 2.0, -1, 10))
+for x in (-20, 20):
+    blade_flat = blade_flat.cut(C(5.3 / 2.0, -1, 10, x, 0))
+blade_pl = blade_flat.translate((0, 0, ZB))
+
+POST_Z0 = ZB + BLADE_T + 0.2              # 50.97 mm
+POST_H = 13.0                             # matches JLCMC J-BCWE-K25X29X13 (25 x 29 x 13 mm)
+post_sleeve = ring(12.5, 10.2, POST_Z0, POST_H)   # hardened steel raceway sleeve (2.3 mm wall)
+post_core = ring(10.2, 4.0, POST_Z0, POST_H)      # 7075-T6 lightweight core
+k25 = ring(14.5, 12.5, POST_Z0, POST_H)           # JLCMC J-BCWE-K25X29X13 (25 x 29 x 13 mm needle cage)
+
+# Racetrack flanged hardened steel hub bolted to blade (2x M5 at x=+-20), outer raceway barrel OD 33 x ID 29
+HUB_Z0 = ZB + BLADE_T
+flange = cq.Workplane().slot2D(50.0, 14.0).extrude(3.0).translate((0, 0, HUB_Z0)).union(C(16.5, HUB_Z0, 3.0))
+flange = flange.cut(C(14.5, HUB_Z0 - 1, 5.0))
+for x in (-20, 20):
+    flange = flange.cut(C(5.3 / 2.0, HUB_Z0 - 1, 5.0, x, 0))
+hub_barrel = ring(16.5, 14.5, HUB_Z0, POST_H + 0.2)
+hub = flange.union(hub_barrel)
+
+TW = 1.0; AT = 2.0
+z = POST_Z0 + POST_H                      # 63.97
+lt = [ring(10.5, 4.05, z, TW), ring(10.5, 4.5, z + TW, AT), ring(10.5, 4.05, z + TW + AT, TW)]
+z2 = z + 2 * TW + AT                      # 67.97
+spacer = ring(10.0, 4.2, z2, 3.0)
+z3 = z2 + 3.0                             # 70.97
+ut = [ring(10.5, 4.05, z3, TW), ring(10.5, 4.5, z3 + TW, AT), ring(10.5, 4.05, z3 + TW + AT, TW)]
+z4 = z3 + 2 * TW + AT                     # 74.97
+collar = ring(8.0, 4.05, z4, 5.0)
+nut = ring(6.5, 4.05, z4 + 5.0, 6.5)
+shaft = C(3.97, 2.0, z4 + 11.5 - 2.0)
+STACK_TOP = z4 + 11.5
+
+# ---------------- WHEELS / BOUGHT COMPONENTS ----------------
+def wheel_tpu():
+    w = cq.Workplane("YZ").circle(WHEEL_D / 2.0).extrude(WHEEL_T).faces(">X or <X").edges().fillet(1.6)
+    w = w.cut(cq.Workplane("YZ").circle(7.0).extrude(WHEEL_T))
+    for k in range(6):
+        a = 2 * math.pi * k / 6.0
+        w = w.cut(cq.Workplane("YZ").circle(3.0).extrude(WHEEL_T).translate((0, 13 * math.cos(a), 13 * math.sin(a))))
+    return w
+wtpu = wheel_tpu()
+rotor = C(MOT_R, MOT_Z0 + 1.5, MOT_L - 1.5).faces(">Z").edges().fillet(1.5)
+base = C(15.0, MOT_Z0, 1.5)
+
+gms = []; gshs = []; whs = []; whubs = []; hscrews = []; gscrews = []
+WX0 = XWO + 1.5
+for sx in (-1, 1):
+    for sy in (-1, 1):
+        x0 = XWI - 40.0 if sx > 0 else -XWI
+        gms.append(cylx(11.0, x0, 40.0, sy * YW, ZW))
+        gshs.append(cylx(3.0, XWO if sx > 0 else -XWO - 15.0, 15.0, sy * YW, ZW))
+        wx = WX0 if sx > 0 else -WX0 - WHEEL_T
+        whs.append(wtpu.translate((wx, sy * YW, ZW)))
+        hx0 = WX0 + WHEEL_T if sx > 0 else -WX0 - WHEEL_T - 3.0
+        whubs.append(cylx(7.0, hx0, 3.0, sy * YW, ZW).cut(cylx(3.05, hx0 - 1, 5.0, sy * YW, ZW)))
+        for ang in (90, 270):
+            yy = sy * YW + 6.35 * math.cos(math.radians(ang))
+            zz = ZW + 6.35 * math.sin(math.radians(ang))
+            hsx = hx0 + 3.0 if sx > 0 else hx0 - 1.5
+            hscrews.append(cylx(2.75, hsx, 1.5, yy, zz))
+        for dy in (-9, 9):
+            for dz in (-9, 9):
+                if sx > 0:
+                    hd = cq.Workplane("YZ").circle(3.0).workplane(offset=-1.5).circle(1.5).loft().translate((XWO - 0.05, sy*YW + dy, ZW + dz))
+                    sh = cylx(1.5, XWI - 3.0, WALL + 1.5, sy*YW + dy, ZW + dz)
+                else:
+                    hd = cq.Workplane("YZ").circle(3.0).workplane(offset=1.5).circle(1.5).loft().translate((-XWO + 0.05, sy*YW + dy, ZW + dz))
+                    sh = cylx(1.5, -XWO + 1.5, WALL + 1.5, sy*YW + dy, ZW + dz)
+                gscrews.append(hd.union(sh))
+
+# Electronics (ALL clear with >= 2.0 mm margin!)
+batt = rbox(-31.5, 55.0, FLOOR, 63.0, 21.0, 30.0, 1.5)         # Z=4.2..34.2 (3.9 mm lid headroom!), Y=55..76 (2 mm clear of front GMs)
+xt30 = rbox(-7.0, 77.5, 18.0, 14.0, 7.0, 8.0, 0.6)             # front of battery (Y=77.5..84.5), clear of wall (92.65)
+vortex = rbox(-38.0, -72.0, FLOOR, 36.2, 9.0, 24.3, 0.8)       # rear left bay, 10 mm clear of rear GMs
+am1 = rbox(2.0, -83.0, FLOOR, 5.0, 28.0, 20.0, 0.5)            # rear center-right, Y=-83..-55 (2 mm clear of gm2 at -53)
+am2 = rbox(10.0, -83.0, FLOOR, 5.0, 28.0, 20.0, 0.5)           # rear center-right, Y=-83..-55 (2 mm clear of gm2 at -53)
+rx = rbox(18.0, -69.0, FLOOR, 25.0, 11.0, 5.0, 0.6)            # rear right, X=18..43 (< XWI 45), Y=-69..-58
+SZ0 = H - 6.35
+sw = rbox(SW[0]-6.35, SW[1]-6.35, SZ0, 12.7, 12.7, 6.35, 0.6).union(C(2.5, H-0.3, 3.2, *SW))
+sw = sw.union(Bx(SW[0]-12.7, SW[1]-1.75, SZ0+1.5, 6.35, 3.5, 1.0)).union(Bx(SW[0]+6.35, SW[1]-1.75, SZ0+1.5, 6.35, 3.5, 1.0))
+
+# ---------------- CLASH CHECK ----------------
+check_parts = [
+    ("chassis", ch), ("lid", lid), ("skirt", skirt), ("blade", blade_pl), ("hub", hub),
+    ("post_sleeve", post_sleeve), ("post_core", post_core), ("k25", k25), ("rotor", rotor), ("base", base),
+    ("batt", batt), ("xt30", xt30), ("vortex", vortex), ("am1", am1), ("am2", am2), ("rx", rx), ("sw", sw)
+] + [("gm%d"%i, g) for i, g in enumerate(gms)] + [("wh%d"%i, w) for i, w in enumerate(whs)] + [("whub%d"%i, u) for i, u in enumerate(whubs)] + [("hscr%d"%i, u) for i, u in enumerate(hscrews)]
+
+bad = {}
+ignore = {("hub","blade"),("hub","rotor"),("rotor","base"),("post_sleeve","k25"),("post_sleeve","post_core"),("k25","hub"),("lid","sw"),("wh0","whub0"),("wh1","whub1"),("wh2","whub2"),("wh3","whub3")}
+for i, (na, sa) in enumerate(check_parts):
+    ba = sa.val().BoundingBox()
+    for nb, sb in check_parts[i+1:]:
+        if (na,nb) in ignore or (nb,na) in ignore: continue
+        bb = sb.val().BoundingBox()
+        if ba.xmax<bb.xmin or bb.xmax<ba.xmin or ba.ymax<bb.ymin or bb.ymax<ba.ymin or ba.zmax<bb.zmin or bb.zmax<ba.zmin: continue
+        v = sa.val().intersect(sb.val()).Volume()
+        if v > 0.3: bad[na + "/" + nb] = round(v, 2)
+print("CLASHES:", bad)
+print("batt clearances: GM=", round(min(batt.val().distance(g.val()) for g in gms), 2), "lid=", round(batt.val().distance(lid.val()), 2), "wall=", round(R_IN - math.hypot(31.5, 76.0), 2))
+print("ground clearance:", round(-whs[0].val().BoundingBox().zmin, 3), "mm =", round(-whs[0].val().BoundingBox().zmin/IN, 4), "in")
+
+# ---------------- MASS ----------------
+rho = {"uhmw": 0.94e-3, "ti": 4.43e-3, "st": 7.85e-3, "al": 2.81e-3, "tpu_print": 0.80e-3, "tpu_solid": 1.21e-3}
+pins_vol = sum(s.Volume() for s in pins_wp.solids().vals())
+m = {
+    "chassis": ch.val().Volume() * rho["uhmw"],
+    "lid": lid.val().Volume() * rho["uhmw"],
+    "skirt_print_40pct": skirt.val().Volume() * rho["tpu_print"],
+    "skirt_solid": skirt.val().Volume() * rho["tpu_solid"],
+    "pins_8x_ti": pins_vol * rho["ti"],
+    "blade": blade_flat.val().Volume() * rho["ti"],
+    "hub": hub.val().Volume() * rho["st"],
+    "post_sleeve_st": post_sleeve.val().Volume() * rho["st"],
+    "post_core_7075": post_core.val().Volume() * rho["al"],
+    "shaft_collar_nut": (shaft.val().Volume() + collar.val().Volume() + nut.val().Volume()) * rho["st"],
+    "spacer": spacer.val().Volume() * rho["al"],
+}
+print("MASSES (g):", {k: round(v, 1) for k, v in m.items()})
+bought_fixed = 195.6 + 168 + 30 + 20 + 70 + 0.9 + 5 + 42 + 30 + 20 + 35 # 616.5 g
+bearings_g = 11.4 + 4.0 + 8.0 # J-BCWE-K25X29X13 (11.4 g) + 2x AXK0821 (4 g) + 4x AS0821 (8 g) = 23.4 g
+tot_print = bought_fixed + bearings_g + m["chassis"] + m["lid"] + m["skirt_print_40pct"] + m["pins_8x_ti"] + m["blade"] + m["hub"] + m["post_sleeve_st"] + m["post_core_7075"] + m["shaft_collar_nut"] + m["spacer"]
+tot_solid = tot_print - m["skirt_print_40pct"] + m["skirt_solid"]
+print(f"TOTAL (40% gyroid TPU skirt): {tot_print:.1f} g (margin {1361 - tot_print:.1f} g)")
+print(f"TOTAL (100% solid TPU skirt): {tot_solid:.1f} g (margin {1361 - tot_solid:.1f} g)")
+json.dump({"masses": m, "bought_fixed_g": bought_fixed, "bearings_g": bearings_g, "total_print_skirt_g": round(tot_print, 1), "total_solid_skirt_g": round(tot_solid, 1), "clashes": bad}, open("outc/massprops_revC.json", "w"), indent=1)
+
+# Export STEPs
+cq.exporters.export(ch, "outc/chassis_uhmw_revC.step")
+cq.exporters.export(lid, "outc/lid_uhmw_revC.step")
+cq.exporters.export(skirt, "outc/skirt_tpu_revC.step")
+cq.exporters.export(blade_flat, "outc/blade_ti64_0p187in_revC.step")
+cq.exporters.export(blade_flat.section(), "outc/blade_ti64_0p187in_revC.dxf")
+cq.exporters.export(hub, "outc/blade_hub_hardened_steel_revC.step")
+cq.exporters.export(post_sleeve, "outc/bearing_post_sleeve_25mm_revC.step")
+cq.exporters.export(post_core, "outc/bearing_post_core_7075_revC.step")
+cq.exporters.export(wtpu, "outc/wheel_1p75in_tpu_fallback_revC.step")
+
+asm = cq.Assembly()
+U=cq.Color(0.93,0.93,0.9); T=cq.Color(0.6,0.62,0.66); MO=cq.Color(0.2,0.2,0.22); RU=cq.Color(0.1,0.1,0.1); ST=cq.Color(0.45,0.45,0.5); BE=cq.Color(0.85,0.7,0.3); AL=cq.Color(0.75,0.78,0.82); SK=cq.Color(0.9,0.35,0.1)
+for n,s,c in [("chassis",ch,U),("lid",lid,U),("skirt",skirt,SK),("pins",pins_wp,T),("blade",blade_pl,T),("hub",hub,ST),("post_sleeve",post_sleeve,ST),("post_core",post_core,AL),("k25x29x13",k25,BE),("shaft",shaft,ST),("collar",collar,ST),("nut",nut,ST),("spacer",spacer,AL),("rotor",rotor,MO),("base",base,MO)]:
+    asm.add(s, name=n, color=c)
+for i,t in enumerate(lt+ut): asm.add(t, name="thrust%d"%i, color=BE)
+for i,g in enumerate(gms): asm.add(g, name="gm%d"%i, color=MO)
+for i,g in enumerate(gshs): asm.add(g, name="gsh%d"%i, color=ST)
+for i,w in enumerate(whs): asm.add(w, name="wheel%d"%i, color=RU)
+for i,u in enumerate(whubs): asm.add(u, name="whub%d"%i, color=BE)
+for nm,s in [("batt",batt),("xt30",xt30),("vortex",vortex),("am1",am1),("am2",am2),("rx",rx),("sw",sw)]:
+    asm.add(s, name=nm, color=cq.Color(0.25,0.45,0.7))
+asm.save("outc/spinner_3lb_assembly_revC.step")
+print("DONE rev C STEP exports")

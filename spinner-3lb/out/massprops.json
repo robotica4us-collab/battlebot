@@ -1,0 +1,13 @@
+{
+ "chassis_g": 243.0170528413143,
+ "lid_g": 47.10944386607772,
+ "blade_g": 185.8335814562255,
+ "blade_Iz": 0.0009745245366151155,
+ "blade_R_mm": 127.0,
+ "clearances": {
+  "wheel_top_above_chassis_bottom": 42.862500000000004,
+  "blade_bottom": 46.025,
+  "lid_top": 41.275
+ },
+ "interference": {}
+}

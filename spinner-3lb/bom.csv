@@ -1,0 +1,21 @@
+line,item,qty,unit_usd,ext_usd,weight_g_each,weight_ext_g,source,link,notes
+1,Repeat 2812 Beetleweight Battle Ready Hubmotor 800kv (weapon; blade hardware option),1,75.00,75.00,195.6,195.6,Repeat Robotics (not on JLCMC),https://repeat-robotics.com/products/2812-beetleweight-battle-ready-hubmotor,"800kv and 1800kv in stock; 1300kv OUT OF STOCK (read 2026-12-16). 195.6 g = with blade mounting hardware (M5)"
+2,Repeat Grade 5 Ti shaft 5/16 x 2.0 in (M5 end-tapped),1,10.00,10.00,13,13,Repeat Robotics,https://repeat-robotics.com/products/2812-beetleweight-battle-ready-hubmotor,"'Other Parts' option on the hubmotor page"
+3,Repeat Compact 1806 Mk2 brushless planetary gearmotor 22.6:1 (1500 rpm @4S),4,50.00,200.00,42,168,Repeat Robotics (not on JLCMC),https://repeat-robotics.com/products/repeat-compact-1806-mk2,one per wheel; 4x M3 on 18 mm square assumed (same as beetle)
+4,AM32 Dual Brushless Drive ESC,2,45.00,90.00,15,30,Repeat Robotics (not on JLCMC),https://repeat-robotics.com/products/repeat-am32-dual-brushless-drive-esc,"one for the front pair, one for the rear pair; Y-split ch1/ch2"
+5,Vortex 80A AM32 weapon ESC (5V 3A BEC),1,35.00,35.00,20,20,Repeat Robotics (not on JLCMC),https://repeat-robotics.com/products/vortex-80a-esc-beetle-weapon-or-big-bot-drive,Repeat's recommended ESC for the 2812 hub motor
+6,GNB 4S 650 mAh 120C HV LiPo XT30,1,15.50,15.50,70,70,Rotor Village (CA$21.99),https://rotorvillage.ca/gnb-650mah-4s-120c-hv-lipo-xt30/,approved size; 63 x 30 x 21 mm stood on edge
+7,Flysky FS2A 4CH receiver,1,0.00,0.00,0.9,0.9,owned,-,already owned; failsafe weapon off / drive neutral
+8,FingerTech power switch,1,9.00,9.00,5,5,Repeat Robotics,https://repeat-robotics.com/products/fingertech-switch,access through the O6.35 lid hole
+9,Repeat Rubber Flex Wheels 1.75 in (2 pack) - molded rubber,2,6.50,13.00,21,42,Repeat Robotics,https://repeat-robotics.com/products/rubber-wheel-1-75,fallback: wheel_1p75in_tpu_fallback.step printed in TPU
+10,Repeat Gold Clamp Hub 6 mm (2 pack),2,10.00,20.00,15,30,Repeat Robotics,https://repeat-robotics.com/products/repeat-gold-clamp-hub-2pcs,
+11,M3 x 10 ISO 7380 button head (drive motor mounts),16,~0.01,~0.20,0.45,7.2,JLCMC,https://jlcmc.com/product/s/E02/EDLG/iso-7380-hex-socket-button-head-screw,page price needs a browser
+12,M3 x 8 ISO 7380 button head (lid),6,~0.01,~0.10,0.4,2.4,JLCMC,https://jlcmc.com/product/s/E02/EDLG/iso-7380-hex-socket-button-head-screw,
+13,M3 brass heat-set insert L5.5 (EMLZ),6,~0.015,~0.10,0.2,1.2,JLCMC,https://jlcmc.com/product/s/E04/EMLZ/Heat-Set-Threaded-Inserts-Brass,O4.0 x 7 deep bores in wall tops
+14,M4 x 16 DIN 7991 countersunk socket (hub motor base),4,~0.02,~0.10,1.6,6.4,JLCMC,https://jlcmc.com/product/s/E02/EDLJ/hexagon-socket-countersunk-head-screw,confirm thread depth in motor base
+15,M5 x 12 DIN 7991 countersunk socket (Ti shaft from below),1,~0.03,~0.05,2.8,2.8,JLCMC,https://jlcmc.com/product/s/E02/EDLJ/hexagon-socket-countersunk-head-screw,
+16,UHMW-PE 1-1/2 in thick sheet (chassis blank 6.0 x 5.75 in + margin),1,TBD,TBD,243.0 (CAD),243.0,McMaster-Carr (MSC backup),https://www.mcmaster.com/products/uhmw/,"part is 6.0 in wide, so a 6 in wide bar leaves no profile margin; buy 12 x 12 (two blanks); price needs a browser read"
+17,UHMW-PE 1/8 in sheet (lid),1,TBD,TBD,47.1 (CAD),47.1,McMaster-Carr (MSC backup),https://www.mcmaster.com/products/uhmw/,price needs a browser read
+18,Ti-6Al-4V Gr5 0.187 in blade 254 x 38 mm (laser cut),1,SCS quote,SCS quote,185.8 (CAD),185.8,SendCutSend,https://sendcutsend.com/materials/titanium/,upload blade_ti64_0p187in.dxf for the instant quote (not read)
+19,Wire / XT30 / Y-cables / tape allowance,1,-,-,35,35,-,-,
+,TOTAL,,,~468.05 + UHMW + SCS blade,,1105.4,,,"1361 g limit -> 255.6 g margin (18.8%)"

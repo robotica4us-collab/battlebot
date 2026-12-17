@@ -86,6 +86,7 @@ class Viewer {
     if (this.gl) this.initGL();
     this.bind();
   }
+  camUp() { const k = Math.cos(this.el) >= 0 ? 1 : -1; return [-k*Math.sin(this.el)*Math.cos(this.az), -k*Math.sin(this.el)*Math.sin(this.az), k*Math.cos(this.el)]; }
   reset(draw = true) { this.az = this.def.az; this.el = this.def.el; this.dist = this.def.dist; this.target = this.def.target.slice(); if (draw) this.draw(); }
   setShow(k, v) { this.show[k] = v; this.draw(); }
   setExplode(v) { this.explode = v; this.draw(); }
@@ -99,7 +100,7 @@ class Viewer {
       "void main(){ vec3 n = normalize(N); vec3 v = normalize(-V); if (dot(n,v) < 0.0) n = -n;" +
       " vec3 l1 = normalize(vec3(0.45,-0.55,0.85)); vec3 l2 = normalize(vec3(-0.7,-0.2,0.35));" +
       " float sh = shadow(); float hemi = 0.5 + 0.5*n.z;" +
-      " float d = 0.30 + 0.22*hemi + 0.55*max(dot(n,l1),0.0)*sh + 0.18*max(dot(n,l2),0.0);" +
+      " float d = 0.30 + 0.22*hemi + 0.55*max(dot(n,l1),0.0)*sh + 0.18*max(dot(n,l2),0.0) + 0.42*max(-n.z,0.0) + 0.25*max(dot(n,v),0.0);" +
       " vec3 h = normalize(l1+v); float s = uSpec*pow(max(dot(n,h),0.0), uShine)*sh;" +
       " float rim = 0.08*pow(1.0 - max(dot(n,v),0.0), 3.0);" +
       " vec3 col = uCol*d + vec3(s) + vec3(rim); col = mix(col, vec3(0.15,0.45,0.95), uSel*0.35); gl_FragColor = vec4(pow(col, vec3(0.92)), 1.0); }");
@@ -191,10 +192,9 @@ class Viewer {
     const gz = -1.6 - this.explode * 0;
     gl.useProgram(this.gpr);
     // ground quad in world: draw via shadow lookup is screen-space only; instead draw ground as shadow projection below
-    this.drawGround(lmvp, w, h);
     const ce = Math.cos(this.el), se = Math.sin(this.el), ca = Math.cos(this.az), sa = Math.sin(this.az);
     const eye = [this.target[0] + this.dist*ce*ca, this.target[1] + this.dist*ce*sa, this.target[2] + this.dist*se];
-    const L = lookAt(eye, this.target, [0,0,1]); this.cam = L; this.eye = eye;
+    const L = lookAt(eye, this.target, this.camUp()); this.cam = L; this.eye = eye;
     const asp = w / h; const fovy = asp < 1 ? 0.95 : 0.7; this.fovy = fovy; this.asp = asp;
     const mv = L.m; const pm = persp(fovy, asp, 5, 5000); const mvp = m4mul(pm, mv); this.mvp = mvp;
     gl.useProgram(this.pr);
@@ -270,7 +270,7 @@ class Viewer {
     const r = this.cam ? this.cam.right : [1,0,0], u = this.cam ? this.cam.up : [0,0,1];
     for (let i = 0; i < 3; i++) this.target[i] += (-dx * r[i] + dy * u[i]) * s;
   }
-  orbit(dx, dy) { this.az -= dx * 0.008; this.el = Math.max(-1.5, Math.min(1.5, this.el + dy * 0.008)); }
+  orbit(dx, dy) { this.az -= dx * 0.008; let e = this.el + dy * 0.008; const L = Math.PI - 0.02; e = Math.max(-L, Math.min(L, e)); this.el = e; }
   bind() {
     const cv = this.cv;
     cv.style.touchAction = "none";

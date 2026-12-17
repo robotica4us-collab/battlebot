@@ -31,3 +31,10 @@ The chassis, lid, blade and hub come straight from ../out (c4991da). The chassis
 - Gap between web outer face and wheel inner face is 1.5 mm; an M3 button head is 1.65 mm. Modelled heads at 1.5 mm.
 - Gap under the 2812 rotor overhang above the pad is 1.5 mm, so the 3 weapon phase wires are modelled 1.4 mm dia there.
 - Gold clamp hubs sit outboard of the wheels; only ~0.15 mm to the outer wall inner face, so hub screws are modelled as low heads.
+
+## Viewer update (bottom visibility)
+- Orbit elevation is no longer clamped to +/-1.5 rad; it goes to +/-(pi - 0.02), so the camera can pass straight under the bot. The camera up vector flips past the poles so the view stays upright.
+- The opaque ground shadow plane at z = -2.0 was removed; it blocked the view from underneath.
+- Added underside fill light (faces pointing down) and a camera headlight so the bottom is lit.
+- check_underside.png: phone-size view straight from below.
+- Battery: not moved. See audit: the 4S 650 battery in the front bay overlaps both front 1806 gearmotors.

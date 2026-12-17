@@ -6,7 +6,7 @@ IN=25.4
 W=165.1; L=165.1          # 6.5 x 6.5 in
 H=38.1; WALL=6.35; FLOOR=7.94
 R12=0.260*IN; R38=0.195*IN
-XWI=55.0; XWO=61.35; XOW=74.5    # web inner/outer faces, well outer wall inner face
+XW_OUT=76.2; XWI=55.0; XWO=61.35; XOW=74.5    # web inner/outer faces, well outer wall inner face
 YWI=23.0; YOW=72.5                # well inner end, front/back wall inner face
 PAD_R=25.4; PAD_TOP=11.1
 WHEEL_D,WHEEL_T=44.45,10.2
@@ -41,9 +41,11 @@ ch=ch.cut(P)
 # wheel wells (through floor), 1/4 in outer wall left outside
 for sx in (-1,1):
   for sy in (-1,1):
-    x0=XWO if sx>0 else -XOW
-    y0=YWI if sy>0 else -YOW
-    wl=Bx(x0,y0,-1,XOW-XWO,YOW-YWI,H+2)
+    # slot lined up with the well walls: outer wall inner face XW_OUT, front/back wall inner face hy-WALL
+    x0=XWO if sx>0 else -XW_OUT
+    y0=YWI if sy>0 else -(hy-WALL)
+    wl=Bx(x0,y0,-1,XW_OUT-XWO,(hy-WALL)-YWI,H+2)
+    wl=fillet_near(wl,[(sx*XW_OUT, sy*(hy-WALL), H/2)], R12)
     ch=ch.cut(wl)
 # bracing ribs from boss to left/right walls (along X, clear of battery and ESCs)
 RIB_W=8.0; RIB_TOP=FLOOR+12.0
@@ -56,18 +58,17 @@ MPAT=18.5/2
 for x,y in [(MPAT,MPAT),(-MPAT,MPAT),(MPAT,-MPAT),(-MPAT,-MPAT)]:
     ch=ch.cut(C(4.5/2,-1,PAD_TOP+2,x,y))
     ch=ch.cut(cq.Workplane().circle(9.0/2).workplane(offset=(9.0-4.5)/2).circle(4.5/2).loft().translate((x,y,0)))
-# round concave vertical corners: R0.195 (3/8 EM) in wells, R0.130 (1/4 EM) at rib roots
+# round concave vertical corners: R0.195 (3/8 EM) slot/well corners, R0.130 (1/4 EM) rib roots
 cc=[]
 for sx in (-1,1):
   for sy in (-1,1):
-    for (x,y,z) in [(76.2,23.0,23),(74.5,23.0,4),(61.35,23.0,4),(74.5,72.5,4),(61.35,72.5,4)]:
-        cc.append(((sx*x,sy*y,z),R38))
-    for (x,y) in [(55.0,4.0),(55.0,-4.0)]:
-        cc.append(((sx*x,y,14),0.130*IN))
+    cc += [((sx*61.35, sy*23.0, 4), R38), ((sx*61.35, sy*76.2, 4), R38), ((sx*76.2, sy*23.0, 20), R38)]
+for sx in (-1,1):
+  for y in (-4.0,4.0): cc.append(((sx*55.0, y, 14), 0.130*IN))
 for p,r in cc:
     try: ch=ch.edges(cq.selectors.NearestToPointSelector(p)).fillet(r)
     except Exception as ex: print("fillet fail",[round(v,1) for v in p],round(r,2))
-print("fillets",len(cc))
+print("fillets",len(cc), ch.val().ShapeType(), ch.val().isValid())
 INS=[(30,hy-WALL/2),(-30,hy-WALL/2),(30,-(hy-WALL/2)),(-30,-(hy-WALL/2)),(hw-WALL/2,0),(-(hw-WALL/2),0)]
 for x,y in INS: ch=ch.cut(C(2.0,H-7,7,x,y))
 for sx in (-1,1):
@@ -162,6 +163,7 @@ print({k:round(v,1) for k,v in m.items()}, "stack top", round(STACK_TOP,2))
 json.dump({"masses":m,"interference":bad},open("outb/massprops_revB.json","w"),indent=1)
 
 cq.exporters.export(ch,"outb/chassis_uhmw_revB.step")
+print("chassis export", cq.importers.importStep("outb/chassis_uhmw_revB.step").val().ShapeType())
 cq.exporters.export(lid,"outb/lid_uhmw_revB.step")
 cq.exporters.export(blade_flat,"outb/blade_ti64_0p187in_revB.step")
 cq.exporters.export(blade_flat.section(),"outb/blade_ti64_0p187in_revB.dxf")

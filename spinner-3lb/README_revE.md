@@ -25,8 +25,16 @@ https://repeat-robotics.com/cdn/shop/files/HUB-2812-v1.0.webp?v=1763694219&width
 - **Removed:** K25X29X13 needle bearing, hub, post sleeve and core, thrust bearings and washers, 3 mm spacer, shaft, collar and M8 nut. The motor's own bearings carry the blade.
 - **Lid:** updated to `out/lid_half_0p040in_revE.dxf` (qty 2, identical, 31 pure `LINE`/`ARC`/`CIRCLE` entities), adding 4x `O3.4 mm` holes per half (`X = +/-45.85, Y = 26.5 & 57.5`) to bolt into the 4 drop-in drive mounts with M3 x 6 button-head screws (same screw as the 8 rim lid bolts).
 
+## Battery upgrade to 1100 mAh 4S (2026-12-18)
+- **Battery:** Gaoneng GNB 1100 mAh 4S 15.2 V 60C/120C LiHV, XT30 (model GNB11004S60AHV), FPVRotors, in stock, $11.23 sale (list $18.71), checked 2026-12-18 ~3:55 PM CT:
+  https://www.fpvrotors.com/product/gaoneng-gnb-1100mah-4s-15-2v-60c-120c-lipo-battery-xt30/ (200). Page lists size 62*33*25 mm and weight 88 g. It replaces the GNB 4S 650 mAh (63 x 30 x 21 mm, 72 g).
+- **Mounting:** the 62 mm dimension is the axis the leads leave from (vendor dimension image), so the pack is turned with that axis along X: 62 mm long (X), 25 mm deep (Y), 33 mm tall (Z). The other way up (33 mm deep) puts the front corners 0.23 mm from the curved inner wall, so it does not fit.
+- **Chassis:** the +Y battery-bay floor is pocketed from 4.2 mm down to 3.2 mm (1/8 in) over X +/-34, Y 53.4 to the front wall, with R14 (0.130 in) corners. The pocket stays 10.15 mm from the nearest drive-mount floor holes and 28 mm from the weapon boss. The 4.2 mm floor stays everywhere else, including under the weapon boss and all 8 drive-mount floor screws. No new through-floor slots were cut: the rear bay floor is covered by the Vortex, Dominion, receiver and wire runs, and trial slots there came within 0.0-0.8 mm of those parts while saving under 1.3 g each.
+- **XT30:** the XT30 pair moves from in front of the battery to beside its +X lead end (X 32.5..39.5, Y 63..77, Z 20..28), clear of the X = 45 web that continues forward of the front-right mount slot. The battery - lead runs forward from the XT30, across the front bay ahead of the battery, and back down the -X side.
+- **Clearances (CadQuery):** battery to front gearmotors 1.50 mm, to lid 1.90 mm, to inner wall 7.76 mm, to drive mounts 10.83 mm, to XT30 1.50 mm. XT30 to chassis 5.50 mm, to drive mounts 3.00 mm, to wall 6.32 mm, to lid 10.10 mm.
+
 ## Weight
-**1,337.2 g of 1,361 g (23.8 g under)** with titanium lid halves, 40% gyroid TPU skirt, all 4 UHMW drive mounts (`34.5 g`), and all 16x M3 inserts + 16x M3 tie-in screws (`14.7 g`). With a 100% solid TPU skirt: `1,361.2 g` (`0.2 g` over).
+**1,351.2 g of 1,361 g (9.8 g under)** with the GNB 1100 mAh 4S (88 g), titanium lid halves, 40% gyroid TPU skirt, all 4 UHMW drive mounts (`34.5 g`), and all 16x M3 inserts + 16x M3 tie-in screws (`14.7 g`). Before the battery change it was 1,337.2 g with the 650 mAh pack. Chassis UHMW went from 317.70 g to 315.75 g (-1.95 g) with the battery-bay floor relief. With a 100% solid TPU skirt: `1,375.3 g` (`14.3 g` over). Priced BOM lines: $402.73 (was $410.21).
 
 SendCutSend lists its 0.187 in titanium at +0.045/-0.010 in. At full plus tolerance the blade weighs 230 g instead of 185 g, so weigh the blade before spending the remaining margin.
 

@@ -79,6 +79,13 @@ def rbox(x0,y0,z0,dx,dy,dz,r=0.8):
     except Exception: pass
     return b
 
+# Battery bay floor relief + battery placement (GNB 1100 mAh 4S: 62 L x 25 D x 33 H mm as mounted)
+BATT_FLOOR = 3.2                          # 1/8 in floor under the battery only (was 4.2)
+BATT_L, BATT_D, BATT_H = 62.0, 25.0, 33.0
+BATT_X0, BATT_Y0, BATT_Z0 = -31.0, 54.5, BATT_FLOOR
+XT_X0, XT_Y0, XT_Z0 = 32.5, 63.0, 20.0     # XT30 envelope 7 (X) x 14 (Y) x 8 (Z) beside the +X battery end
+BB_X, BB_Y0, BB_Y1 = 34.0, 53.4, 84.0      # floor relief outline: X +/-34, Y 53.4 .. 84 (front edge clipped by R_IN)
+
 # ---------------- CHASSIS ----------------
 ch = C(R_OUT, 0, H)
 P = C(R_IN, FLOOR, H)
@@ -160,6 +167,13 @@ for p, r in cc:
         fil_ok += 1
     except Exception:
         pass
+
+# Battery-bay floor relief: pocket the +Y battery bay floor from 4.2 down to 3.2 (1.0 mm) so the 33 mm tall 1100 mAh pack
+# keeps >= 1.5 mm under the lid. Outline corners are R14 (0.130 in), and the outline stays >= 3 mm inside the bay walls,
+# the front gearmotors (Y 53) and clear of the weapon boss and the drive-mount floor screws (|X| = 45.85).
+brelief = Bx(-BB_X, BB_Y0, BATT_FLOOR, 2 * BB_X, BB_Y1 - BB_Y0, FLOOR - BATT_FLOOR + 1.0).intersect(C(R_IN, BATT_FLOOR - 1.0, FLOOR - BATT_FLOOR + 3.0))
+brelief = brelief.edges("|Z").fillet(R14)
+ch = ch.cut(brelief)
 
 # Wheel-well outer corners (TCS Op1 corner fix): the 4 vertical edges where the well wall y = +/-18.5 meets the
 # round inner wall at (+/-90.78, +/-18.5) were sharp 103.9 degree concave corners. Fillet R 0.130 in.
@@ -427,8 +441,11 @@ for sx in (-1, 1):
             gscrews.append(hd.union(sh))
 
 # Electronics (ALL clear with >= 2.0 mm margin!)
-batt = rbox(-31.5, 55.0, FLOOR, 63.0, 21.0, 30.0, 1.5)         # Z=4.2..34.2 (3.9 mm lid headroom!), Y=55..76 (2 mm clear of front GMs)
-xt30 = rbox(-7.0, 77.5, 18.0, 14.0, 7.0, 8.0, 0.6)             # front of battery (Y=77.5..84.5), clear of wall (92.65)
+# Battery (rev E, 2026-12-18): GNB 4S 1100 mAh 15.2 V 60C/120C LiHV XT30, 62 x 33 x 25 mm, 88 g (FPVRotors).
+# Stood with the 62 mm lead-exit axis along X, 25 mm deep in Y, 33 mm tall in Z, sitting on the 3.2 mm battery-bay floor.
+batt = rbox(BATT_X0, BATT_Y0, BATT_Z0, BATT_L, BATT_D, BATT_H, 1.5)   # X -31..31, Y 54.5..79.5, Z 3.2..36.2
+# XT30 pair sits beside the battery's +X lead end (leads leave the 25 x 33 end face), forward of the front-right mount block
+xt30 = rbox(XT_X0, XT_Y0, XT_Z0, 7.0, 14.0, 8.0, 0.6)   # 7 mm in X: stays clear of the X = 45 web that continues forward of the mount slot
 vortex = rbox(-38.0, -72.0, FLOOR, 36.2, 9.0, 24.3, 0.8)       # rear left bay, 10 mm clear of rear GMs
 # Dominion Dual Brushed Drive ESC 21.2 x 21.2 x 2.5 mm, lying flat on the floor in the rear center-right bay
 dominion = rbox(2.0, -86.5, FLOOR, 21.2, 21.2, 2.5, 0.5)       # Dominion DESC 21.2x21.2x2.5 flat on floor, rear center bay
@@ -465,7 +482,23 @@ for i, (na, sa) in enumerate(check_parts):
         v = sa.val().intersect(sb.val()).Volume()
         if v > 0.3: bad[na + "/" + nb] = round(v, 2)
 print("CLASHES:", bad)
-print("batt clearances: GM=", round(min(batt.val().distance(g.val()) for g in gms), 2), "lid=", round(batt.val().distance(lid.val()), 2), "wall=", round(R_IN - math.hypot(31.5, 76.0), 2))
+_wall_out = C(R_IN + 50, -5, 60).cut(C(R_IN, -5, 60))
+batt_clr = {
+    "gearmotors": min(batt.val().distance(g.val()) for g in gms),
+    "lid": batt.val().distance(lid.val()),
+    "inner wall": batt.val().distance(_wall_out.val()),
+    "drive mounts": min(batt.val().distance(d.val()) for d in dm_mounts),
+    "xt30": batt.val().distance(xt30.val()),
+}
+xt30_clr = {
+    "gearmotors": min(xt30.val().distance(g.val()) for g in gms),
+    "lid": xt30.val().distance(lid.val()),
+    "inner wall": xt30.val().distance(_wall_out.val()),
+    "drive mounts": min(xt30.val().distance(d.val()) for d in dm_mounts),
+    "chassis": xt30.val().distance(ch.val()),
+}
+print("batt clearances:", {k: round(v, 2) for k, v in batt_clr.items()})
+print("xt30 clearances:", {k: round(v, 2) for k, v in xt30_clr.items()})
 fit = {
     "blade above lid screw heads": ZB - (H + LID_T + 1.65),
     "lugs inside lid opening": 33.0 - MOT_R,
@@ -501,12 +534,13 @@ m = {
     "shoulder_screw_washer_nut": (bolt.val().Volume() + washer.val().Volume() + nut.val().Volume()) * rho["st"],
 }
 print("MASSES (g):", {k: round(v, 2) for k, v in m.items()})
-bought_fixed = 195.6 + 4*45.5 + (37.0 + 13.0) + 72 + 20 + 9 + 2.15 + 2.0 + 75   # 2812 800kv 195.6 with its blade screws; 4x Compact Brushed 45.5; wheels 37 + 4mm hubs 13; GNB 4S 650 72; Vortex 20; Dominion 9; switch 2.15; FS2A 2; base fasteners+wire 75
+BATT_G = 88.0                             # GNB 4S 1100 mAh 60C/120C LiHV XT30, 88 g (FPVRotors product page)
+bought_fixed = 195.6 + 4*45.5 + (37.0 + 13.0) + BATT_G + 20 + 9 + 2.15 + 2.0 + 75   # 2812 800kv 195.6 with its blade screws; 4x Compact Brushed 45.5; wheels 37 + 4mm hubs 13; GNB 4S 1100 88; Vortex 20; Dominion 9; switch 2.15; FS2A 2; base fasteners+wire 75
 tot_print = bought_fixed + sum(v for k, v in m.items() if k != "skirt_solid")
 tot_solid = tot_print - m["skirt_print_40pct"] + m["skirt_solid"]
 print(f"TOTAL (40% gyroid TPU skirt): {tot_print:.1f} g (margin {1361 - tot_print:.1f} g)")
 print(f"TOTAL (100% solid TPU skirt): {tot_solid:.1f} g (margin {1361 - tot_solid:.1f} g)")
-json.dump({"masses": m, "bought_fixed_g": bought_fixed, "total_print_skirt_g": round(tot_print, 1), "total_solid_skirt_g": round(tot_solid, 1), "fits_mm": fit, "clashes": bad}, open("oute/massprops_revE.json", "w"), indent=1)
+json.dump({"masses": m, "battery_g": BATT_G, "battery_clearances_mm": {k: round(v, 3) for k, v in batt_clr.items()}, "xt30_clearances_mm": {k: round(v, 3) for k, v in xt30_clr.items()}, "bought_fixed_g": bought_fixed, "total_print_skirt_g": round(tot_print, 1), "total_solid_skirt_g": round(tot_solid, 1), "fits_mm": fit, "clashes": bad}, open("oute/massprops_revE.json", "w"), indent=1)
 
 # Export STEPs & DXFs
 cq.exporters.export(ch, "oute/chassis_uhmw_revE.step")

@@ -91,8 +91,8 @@ for i, u in enumerate(whubs):
     sx = 1 if u.val().BoundingBox().xmax > 0 else -1
     emit(f'whub_{i}', u.val(), 'gold', (sx*85,0,0), 'Repeat Gold Clamp Hub 4 mm', 'wheels')
 emit('gscrews', NW(gscrews), 'steel', (0,0,34), '16x M2x10 flush FHCS gearmotor screws (into mount blocks)', 'mounts', 0.2, 0.5)
-emit('batt', batt.val(), 'lipo', (0,35,42), 'GNB 4S 650 mAh LiPo (63 x 21 x 30 mm)', 'elec')
-emit('xt30', xt30.val(), 'xt30', (0,38,42), 'XT30 battery connector', 'elec')
+emit('batt', batt.val(), 'lipo', (0,35,42), 'GNB 4S 1100 mAh LiHV (62 x 33 x 25 mm, mounted 62 x 25 x 33)', 'elec')
+emit('xt30', xt30.val(), 'xt30', (0,38,42), 'XT30 battery connector (beside +X battery end)', 'elec')
 emit('vortex', vortex.val(), 'pcb', (-25,-25,42), 'Vortex 80A weapon ESC', 'elec')
 emit('dominion', dominion.val(), 'pcb', (0,-25,46), 'Repeat Dominion Dual Brushed Drive ESC', 'elec')
 emit('rx', rx.val(), 'rx', (28,-25,42), 'Flysky FS2A receiver', 'elec')

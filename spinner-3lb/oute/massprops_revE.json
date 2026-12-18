@@ -1,6 +1,6 @@
 {
  "masses": {
-  "chassis": 317.696759495738,
+  "chassis": 315.74960532272695,
   "drive_mounts_4x_uhmw": 34.46778875892528,
   "drive_mount_hardware_m3": 14.681689247424059,
   "lid": 91.75443492888874,
@@ -11,9 +11,24 @@
   "clamp_plate_al": 5.622970382599272,
   "shoulder_screw_washer_nut": 32.8580344939348
  },
- "bought_fixed_g": 607.75,
- "total_print_skirt_g": 1337.2,
- "total_solid_skirt_g": 1361.2,
+ "battery_g": 88.0,
+ "battery_clearances_mm": {
+  "gearmotors": 1.5,
+  "lid": 1.9,
+  "inner wall": 7.758,
+  "drive mounts": 10.825,
+  "xt30": 1.5
+ },
+ "xt30_clearances_mm": {
+  "gearmotors": 10.0,
+  "lid": 10.1,
+  "inner wall": 6.317,
+  "drive mounts": 3.001,
+  "chassis": 5.5
+ },
+ "bought_fixed_g": 623.75,
+ "total_print_skirt_g": 1351.2,
+ "total_solid_skirt_g": 1375.3,
  "fits_mm": {
   "blade above lid screw heads": 5.114000000000004,
   "lugs inside lid opening": 4.0,

@@ -18,12 +18,13 @@ def wire(name, pts, r, mat, label): WR[name] = dict(s=tube(pts, r), mat=mat, lab
 PH = ['yel','org','grn']
 
 # --- Power harness (16 AWG silicone, modeled r 1.25) ---
-# Battery XT30 (+ right, - left) -> around the battery ends -> UNDER the front drive motors (motor underside Z 9.19, floor 4.2)
+# XT30 pair sits beside the +X end of the GNB 1100 pack. + lead leaves the XT30 rearward; - lead leaves it forward,
+# crosses the front bay ahead of the battery and comes back down the -X side -> UNDER the front drive motors (motor underside Z 9.19, floor 4.2)
 # -> over the bracing rib at mid-side -> UNDER the rear drive motors -> rear bay -> up to the FingerTech switch terminals.
-wire('w_batt_pos', [(4.5,85.6,22),(13,86.5,22),(27,85,20),(36,79,12),(38.5,66,6.6),(38.5,54,6.5),(38.5,42,6.5),(38.5,22,6.5),
+wire('w_batt_pos', [(37.0,61.5,21.0),(38.3,60.0,12.0),(38.5,56.0,7.0),(38.5,54,6.5),(38.5,42,6.5),(38.5,22,6.5),
                     (38.5,13,8.0),(38.5,7,19.3),(38.5,0,19.3),(38.5,-7,19.3),(38.5,-13,8.0),(38.5,-22,6.5),(38.5,-42,6.5),(38.5,-54,6.5),
                     (38,-62,7.0),(35,-72,8.0),(32,-80,11),(29,-85.5,18),(22,-87.5,26),(14,-87.3,31),(10,-87.6,33.8)], 1.25, 'red', 'Battery + (16 AWG): XT30 -> under drive motors -> FingerTech switch')
-wire('w_batt_neg', [(-4.5,85.6,22),(-13,86.5,22),(-27,85,20),(-36,79,12),(-38.5,66,6.6),(-38.5,54,6.5),(-38.5,42,6.5),(-38.5,22,6.5),
+wire('w_batt_neg', [(37.0,78.3,24.0),(33.0,82.0,25.0),(24,85.3,26),(10,86.8,27),(-5,86.8,27),(-20,85.8,27),(-31.0,82.8,27.0),(-36.0,77.0,24.0),(-38.3,70.0,15.0),(-38.5,62.0,7.0),(-38.5,54,6.5),(-38.5,42,6.5),(-38.5,22,6.5),
                     (-38.5,13,8.0),(-38.5,7,19.3),(-38.5,0,19.3),(-38.5,-7,19.3),(-38.5,-13,8.0),(-38.5,-22,6.5),(-38.5,-42,6.5),(-38.5,-54,6.5),
                     (-40,-62,7.0),(-41,-72,9.0),(-36,-84,13),(-24,-88,24),(-12,-87.5,31),(-10,-87.6,33.8)], 1.25, 'black', 'Battery - (16 AWG): XT30 -> under drive motors -> FingerTech switch')
 # switch -> Vortex 80A (weapon) and Dominion (drive) power, along the rear wall

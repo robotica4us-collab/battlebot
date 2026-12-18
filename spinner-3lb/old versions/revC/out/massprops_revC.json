@@ -1,0 +1,20 @@
+{
+ "masses": {
+  "chassis": 330.0969248938424,
+  "lid": 61.20716788939559,
+  "skirt_print_40pct": 46.81889061449981,
+  "skirt_solid": 70.81357205443095,
+  "pins_8x_ti": 2.6726127638910295,
+  "blade": 181.27239303884247,
+  "hub": 24.09400442365914,
+  "post_sleeve_st": 16.738501476902364,
+  "post_core_7075": 10.103679903121316,
+  "shaft_collar_nut": 42.84677393239104,
+  "spacer": 2.181191443105594
+ },
+ "bought_fixed_g": 616.5,
+ "bearings_g": 23.4,
+ "total_print_skirt_g": 1357.9,
+ "total_solid_skirt_g": 1381.9,
+ "clashes": {}
+}

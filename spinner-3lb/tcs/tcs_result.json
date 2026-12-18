@@ -1,0 +1,110 @@
+{
+ "step": "chassis_uhmw_revD.step",
+ "step_sha256": "064cd5e46803998ecb8bf72ca4e8ffe12b80d153aef6577c01f2b99c0db7d60f",
+ "material_requested": "plastic",
+ "kernel": "/workspace/spinner-3lb/revd/tcs/kwhl/cam_kernel/__init__.py",
+ "kernel_version": "0.2.0",
+ "suggest_stock": {
+  "part_in": [
+   7.795276,
+   7.795276,
+   1.5
+  ],
+  "stock_in": [
+   8.3578,
+   10.0,
+   1.75
+  ],
+  "needed_in": [
+   8.3578,
+   8.1703,
+   1.75
+  ],
+  "stock_top_in": 0.05,
+  "allowance_in": [
+   0.5625,
+   0.375,
+   0.25
+  ],
+  "volume_in3": 21.500063
+ },
+ "suggest": {
+  "threads": {},
+  "thread_sources": {},
+  "disclaimer": "Smart Setup fills every setting from the part and shop defaults (suggested stock, material, grip band, grip depth, max inside corner radius, and when OP2 is available the flip axis and jaw blank), confirms those picks, and posts through to G-code Review. It stops if a program is held, a shop feed is missing, or a setting cannot be chosen. It never bypasses a hold, a missing feed, or an Uncertain acknowledgement, and it does not tick the machine checklist (dry run, coolant, offsets, machine verified).",
+  "material": "plastic",
+  "stock_in": [
+   8.3578,
+   10.0,
+   1.75
+  ],
+  "part_in": [
+   7.795276,
+   7.795276,
+   1.5
+  ],
+  "stock_top_in": 0.05,
+  "max_corner_radius_in": 0.25,
+  "grip_depth_in": 0.2,
+  "grip_band_id": "band-001",
+  "bands": [
+   {
+    "id": "band-001",
+    "z_top_mm": 0.0,
+    "z_bottom_mm": -38.1
+   }
+  ],
+  "flip_axis": "flip_about_x",
+  "jaw_stock_in": [
+   9.0,
+   2.0,
+   2.0
+  ],
+  "add_op2": true,
+  "op2_required": true,
+  "op2_optional": false,
+  "op2_available": true,
+  "overhang_op1_only": false,
+  "available_setups": [
+   1,
+   2,
+   3
+  ]
+ },
+ "missing_pick": null,
+ "suggest_secs": 0.4,
+ "operator": {
+  "material": "plastic",
+  "material_confirmed": true,
+  "stock_in": [
+   8.25,
+   8.25,
+   1.75
+  ],
+  "stock_confirmed": true,
+  "stock_top_in": 0.05,
+  "max_corner_radius_in": 0.25,
+  "grip_depth_in": 0.2,
+  "grip_band_id": "band-001",
+  "flip_axis": "flip_about_x",
+  "jaw_stock_in": [
+   9.0,
+   2.0,
+   2.0
+  ],
+  "threads": {}
+ },
+ "operator_stock_override": [
+  8.25,
+  8.25,
+  1.75
+ ],
+ "post_error": {
+  "type": "CamRefusal",
+  "code": "PLAN_ACCESS_UNSUPPORTED",
+  "msg": "Planned access '+X' is not supported for setup 2; no NC was posted.",
+  "extra": {}
+ },
+ "post_tb": "Traceback (most recent call last):\n  File \"/workspace/spinner-3lb/revd/tcs/run_tcs.py\", line 37, in <module>\n    r = cam_engine.program_part(step, op, kernel=k)\n  File \"/workspace/rebrand-timecamsi/repo/src/steve_desktop/cam_engine.py\", line 17373, in program_part\n    run = _program_part_impl(work if (side or manual) else step, operator, kernel)\n  File \"/workspace/rebrand-timecamsi/repo/src/steve_desktop/cam_engine.py\", line 19058, in _program_part_impl\n    _validate_plan_coverage(plan, design, _op2_pockets(packed), window_cover,\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                            allowed_profile_levels=allowed_profile_levels)\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/rebrand-timecamsi/repo/src/steve_desktop/cam_engine.py\", line 8113, in _validate_plan_coverage\n    raise CamRefusal(\"PLAN_ACCESS_UNSUPPORTED\", f\"Planned access {op.get('access')!r} is not supported for setup {setup}; no NC was posted.\")\nsteve_desktop.cam_engine.CamRefusal: Planned access '+X' is not supported for setup 2; no NC was posted.\n",
+ "post_secs": 108.8
+}

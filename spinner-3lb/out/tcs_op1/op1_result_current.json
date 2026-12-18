@@ -1,0 +1,42 @@
+{
+ "step": "chassis_uhmw_revD.step",
+ "step_sha256": "90312d54d0d4aaea799e11da9dc7c58374ee2541582f47a27eb55712f981306c",
+ "material": "plastic",
+ "stock_in": [
+  8.25,
+  8.25,
+  1.75
+ ],
+ "mode": "Op1 only (+Z, setup 1)",
+ "kernel_version": "0.2.0",
+ "suggest_summary": {
+  "add_op2": true,
+  "op2_required": false,
+  "available_setups": [
+   1
+  ],
+  "stock_in": [
+   8.3578,
+   10.0,
+   1.75
+  ],
+  "grip_depth_in": 0.2
+ },
+ "post_error": {
+  "type": "CamRefusal",
+  "code": "PATH1_MISSING_POCKET",
+  "msg": "Added Chamfer (2D) (1) T10: the CAM engine refused it: PATH1_MISSING_POCKET: Pocket link from (1.5036, 0.0285) cannot reach the next loop without crossing an island (needs 0.0469 clearance); refusing rather than cutting the island. Change or remove it in the Plan list; no NC was posted."
+ },
+ "post_tb": "Traceback (most recent call last):\n  File \"/workspace/rebrand-timecamsi/repo/src/steve_desktop/cam_engine.py\", line 1526, in _call\n    return getattr(kernel, name)(*args)\n           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^\ncam_kernel.MissingPocketGeometryError: MissingPocketGeometryError: PATH1_MISSING_POCKET: Pocket link from (1.5036, 0.0285) cannot reach the next loop without crossing an island (needs 0.0469 clearance); refusing rather than cutting the island\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/workspace/rebrand-timecamsi/repo/src/steve_desktop/cam_engine.py\", line 19688, in _program_part_impl\n    block = _call(kernel, \"emit_report\", _dumps(op1_job), HAAS_VF4)\n  File \"/workspace/rebrand-timecamsi/repo/src/steve_desktop/cam_engine.py\", line 1530, in _call\n    raise CamRefusal(code, plain) from exc\nsteve_desktop.cam_engine.CamRefusal: PATH1_MISSING_POCKET: Pocket link from (1.5036, 0.0285) cannot reach the next loop without crossing an island (needs 0.0469 clearance); refusing rather than cutting the island\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/workspace/spinner-3lb/revd/tcs/run_op1.py\", line 36, in <module>\n    r = cam_engine.program_part(step, op, kernel=kk)\n  File \"/workspace/rebrand-timecamsi/repo/src/steve_desktop/cam_engine.py\", line 17373, in program_part\n    run = _program_part_impl(work if (side or manual) else step, operator, kernel)\n  File \"/workspace/rebrand-timecamsi/repo/src/steve_desktop/cam_engine.py\", line 19736, in _program_part_impl\n    raise _attribute_added_failure(kernel, op1_job, len(planned_op1), added_ops, exc) from exc\nsteve_desktop.cam_engine.CamRefusal: Added Chamfer (2D) (1) T10: the CAM engine refused it: PATH1_MISSING_POCKET: Pocket link from (1.5036, 0.0285) cannot reach the next loop without crossing an island (needs 0.0469 clearance); refusing rather than cutting the island. Change or remove it in the Plan list; no NC was posted.\n",
+ "plan_filter_seen": [
+  [
+   48,
+   38
+  ],
+  [
+   60,
+   50
+  ]
+ ],
+ "post_secs": 183.8
+}

@@ -1,0 +1,42 @@
+{
+ "step": "trial_rib_join_boss.step",
+ "step_sha256": "ced301b65e35867371688d634b8d4fa03f86bb551d87da6536c76664cb061ecb",
+ "material": "plastic",
+ "stock_in": [
+  8.25,
+  8.25,
+  1.75
+ ],
+ "mode": "Op1 only (+Z, setup 1)",
+ "kernel_version": "0.2.0",
+ "suggest_summary": {
+  "add_op2": true,
+  "op2_required": false,
+  "available_setups": [
+   1
+  ],
+  "stock_in": [
+   8.3578,
+   10.0,
+   1.75
+  ],
+  "grip_depth_in": 0.2
+ },
+ "post_error": {
+  "type": "CamRefusal",
+  "code": "PLAN_FEATURE_DUPLICATE",
+  "msg": "Planned feature bore \u00d80.3150 in is both a hole and a window and they do not pair by XY; no NC was posted."
+ },
+ "post_tb": "Traceback (most recent call last):\n  File \"/workspace/rebrand-timecamsi/repo/src/steve_desktop/cam_engine.py\", line 168, in _from_shop\n    return fn(*args, **kwargs)\n  File \"/workspace/rebrand-timecamsi/repo/src/steve_desktop/vf4_shop.py\", line 469, in pair_bore\n    raise ShopRefusal(\n    ...<3 lines>...\n    )\nsteve_desktop.vf4_shop.ShopRefusal: Planned feature bore \u00d80.3150 in is both a hole and a window and they do not pair by XY; no NC was posted.\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/workspace/spinner-3lb/revd/tcs/run_op1.py\", line 36, in <module>\n    r = cam_engine.program_part(step, op, kernel=kk)\n  File \"/workspace/rebrand-timecamsi/repo/src/steve_desktop/cam_engine.py\", line 17373, in program_part\n    run = _program_part_impl(work if (side or manual) else step, operator, kernel)\n  File \"/workspace/rebrand-timecamsi/repo/src/steve_desktop/cam_engine.py\", line 19397, in _program_part_impl\n    window_sections, window_provisional, _window_gaps = _op1_windows(\n                                                        ~~~~~~~~~~~~^\n        kernel, plan, features, design, material, planning_catalog(catalog), float(chosen[\"stock_in\"][2]), window_cover, plan_notes,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        step=step, blind_covered=blind_cover_set,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/workspace/rebrand-timecamsi/repo/src/steve_desktop/cam_engine.py\", line 11020, in _op1_windows\n    pairs = _from_shop(vf4_shop.pair_bore, _op1_hole_records(features), windows)\n  File \"/workspace/rebrand-timecamsi/repo/src/steve_desktop/cam_engine.py\", line 170, in _from_shop\n    raise CamRefusal(exc.code, str(exc)) from exc\nsteve_desktop.cam_engine.CamRefusal: Planned feature bore \u00d80.3150 in is both a hole and a window and they do not pair by XY; no NC was posted.\n",
+ "plan_filter_seen": [
+  [
+   48,
+   38
+  ],
+  [
+   60,
+   50
+  ]
+ ],
+ "post_secs": 167.4
+}

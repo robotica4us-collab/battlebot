@@ -7,6 +7,9 @@ Rev D per Cosmo, 2026-12-17 8:54 PM CT: brushed drive motors + brushless weapon 
 - Drive ESC: 1x **Dominion Dual Brushed Drive ESC**, 21.2 x 21.2 x 2.5 mm, 2-4S LiHV, 6.25 A per channel, laid flat on the floor of the rear bay at (2, -86.5). The FS2A receiver sits on top of it on 1.5 mm foam tape (Z 8.2-13.2). Placed by bounding-box reasoning; one final clash check on the finished assembly.
 - Wheel hubs: Repeat Gold Clamp Hub, 4 mm bore.
 - Lid: 3/32 in (2.381 mm) UHMW instead of 1/8 in, for weight margin.
+- **Update 2026-12-17 ~11:10 PM CT:** lid is now 2 identical mirrored Ti-6Al-4V halves, 0.040 in (1.016 mm), split on Y=0 (out/lid_half_0p040in_revD.dxf, qty 2; STEP halves in out/). The 2 side lid holes at (+/-95.825, 0) are replaced by 4 seam-edge holes at (+/-95.30, +/-10.00) on the same R 95.825 mm bolt circle: 8x M3 lid screws, 4 per half.
+- Chassis interior corners: all vertical interior concave corners filleted to >= 0.1295 in (channel/boss junctions, wheel-well outer corners at (+/-90.78, +/-18.5) R 0.130 in). The 2 bracing ribs were removed: after the rib-gap cut each was a 7.5 mm stub, and the slot between stub and center boss made TCS pick a 3/32 in tool whose pocket link was refused.
+- Clash check after the update: 0 component clashes, 0 wire clashes.
 - **Skirt pin holes removed**: the 8 radial Ø1/8 in pin holes are gone from the chassis rim and from the TPU skirt. The skirt stays in the assembly and the viewer (with its toggle). Optional: locating pins can be drilled at assembly if wanted; the chassis is not pre-drilled, so the rim mills cleanly.
 - Harness routed (see below).
 
@@ -14,9 +17,9 @@ Unchanged: 25 mm needle bearing stack (JLCMC J-BCWE-K25X29X13 + 2x BCWD-0821 + 4
 
 ## Dimensions and weight
 - Chassis OD 198.0 mm (7.795 in); TPU skirt OD 204.0 mm (8.03 in).
-- Height: chassis 38.1 mm + 3/32 in lid 2.381 mm = 40.48 mm (1.594 in) to top of lid.
+- Height: chassis 38.1 mm + 0.040 in lid 1.016 mm = 39.12 mm (1.540 in) to top of lid.
 - Ground clearance 2.032 mm = 0.080 in.
-- Weight **1332.5 g** of 1361 g, margin **28.5 g** (skirt printed at 40%). With a solid skirt: 1356.5 g, margin 4.5 g. Keep the skirt at 40% infill.
+- Weight after the update: **1376.3 g** of 1361 g, **15.3 g OVER** (skirt printed at 40%). With a solid skirt: 1400.3 g, 39.3 g over. Chassis 328.7 g, Ti lid halves 92.2 g together. Easiest trim: make the 0.040 in lid halves from UHMW instead of Ti (about 19 g for both halves, saving about 73 g). Keep the skirt at 40% infill.
 
 ## Electronics placement (rear bay)
 - Dominion: flat on the floor, rear bay.
@@ -37,7 +40,7 @@ Unchanged: 25 mm needle bearing stack (JLCMC J-BCWE-K25X29X13 + 2x BCWD-0821 + 4
 Drilled holes only, no tapped UHMW, 1/4 in minimum end mill. Chassis STEP has no radial pin-hole cylinders (horizontal-axis cylinders are only the M2, Ø5 shaft and Ø15 pilot features of the gearmotor mounts).
 
 ## TCS
-See tcs/TCS_report_revD.md. TCS planned the part (3 setups) but **posted no NC**: PLAN_ACCESS_UNSUPPORTED for the +X side gearmotor-hole setup. Also flagged: some pockets planned with a 1/8 in end mill (below the 1/4 in minimum).
+See tcs/TCS_report_revD.md and out/tcs_op1/TCS_Op1_report_revD.md (Op1 re-run after the corner fix: still no NC, PLAN_POCKET_FLUTE_TOO_SHORT). TCS planned the part (3 setups) but **posted no NC**: PLAN_ACCESS_UNSUPPORTED for the +X side gearmotor-hole setup. Also flagged: some pockets planned with a 1/8 in end mill (below the 1/4 in minimum).
 
 ## Files
 - out/: chassis_uhmw_revD.step, lid_uhmw_revD.step, skirt_tpu_revD.step, blade_ti64_0p187in_revD.step/.dxf, hub/post parts, assembly STEP, massprops_revD.json, renders, viewer screenshots.

@@ -6,7 +6,7 @@ IN = 25.4
 D_OUT = 198.0; R_OUT = D_OUT / 2.0        # 198.0 mm (7.795 in) UHMW OD
 WALL = 6.35; R_IN = R_OUT - WALL          # 92.65 mm inner wall radius
 H = 38.1; FLOOR = 4.2                     # 1.50 in stock, 4.2 mm (0.165 in) floor -> 33.9 mm internal height
-LID_T = 0.09375 * IN                      # 3/32 in (2.381 mm) UHMW lid for weight margin
+LID_T = 0.040 * IN                        # 2-piece lid: two mirrored 0.040 in (1.016 mm) Ti halves split along Y=0
 SKIRT_T = 3.0; SKIRT_Z0 = 4.0; SKIRT_H = 31.0  # TPU skirt OD 204.0 mm (8.03 in), 31 mm tall (Z=4..35)
 PIN_D = 0.125 * IN; PIN_L = 0.375 * IN; PIN_Z = 19.5   # 1/8 x 3/8 in Grade 2 Ti pins (8x)
 R12 = 0.260 * IN; R38 = 0.195 * IN; R14 = 0.130 * IN
@@ -66,9 +66,13 @@ for sx in (-1, 1):
 
 # Bracing ribs along X from weapon boss to motor webs (|X| = XWI)
 RIB_W = 8.0; RIB_TOP = FLOOR + 12.0
-for sx in (-1, 1):
-    x0 = MOT_R + 0.5 if sx > 0 else -XWI
-    ch = ch.union(Bx(x0, -RIB_W / 2.0, FLOOR, XWI - (MOT_R + 0.5), RIB_W, RIB_TOP - FLOOR))
+# Ribs dropped (K.I.S.S., 2026-12-17 10:58 PM CT): after the rib gap cut, each rib was only a 7.5 mm stub
+# island; the narrow slot between stub and center boss forced TCS to a 3/32 tool whose pocket link refused.
+DROP_RIBS = True
+if not DROP_RIBS:
+    for sx in (-1, 1):
+        x0 = MOT_R + 0.5 if sx > 0 else -XWI
+        ch = ch.union(Bx(x0, -RIB_W / 2.0, FLOOR, XWI - (MOT_R + 0.5), RIB_W, RIB_TOP - FLOOR))
 
 # Weapon phase wire floor channel: 6.6 mm wide (1/4" EM), 3.0 mm deep into boss pad (Z=8.1..11.1), running to -Y bay
 chan = Bx(-3.3, -32.0, PAD_TOP - 3.0, 6.6, 20.0, 4.0)
@@ -91,6 +95,20 @@ for sx in (-1, 1):
 for sx in (-1, 1):
     for y in (-4.0, 4.0):
         cc.append(((sx*XWI, y, 14), R14))
+# Corner fix (Cosmo "Go" 2026-12-17 10:00 PM CT): the 8 failed attempts below were duplicate targets
+# (same edge listed at z=4 and z=22), so those corners were already filleted. The real sharp interior
+# corners were the 4 rib inner ends (+/-29.456, +/-4) and the 2 channel/boss junctions (+/-3.3, -25.185).
+xr_in = MOT_R + 0.5
+extra = [] if DROP_RIBS else [((sx * xr_in, sy * 4.0, 10.2), R14) for sx in (-1, 1) for sy in (-1, 1)]
+extra += [((sx * 3.3, -25.185, 9.6), 3.29) for sx in (-1, 1)]
+extra_ok = 0
+for p, r in extra:
+    try:
+        ch = ch.edges("|Z").edges(cq.selectors.NearestToPointSelector(p)).fillet(r)
+        extra_ok += 1
+    except Exception as ex:
+        print("corner fix FAILED at", p, ex)
+print("corner fix fillets:", extra_ok, "/", len(extra))
 fil_ok = 0
 for p, r in cc:
     try:
@@ -98,6 +116,36 @@ for p, r in cc:
         fil_ok += 1
     except Exception:
         pass
+
+# Rib gap (TCS Op1 corner fix): the rib-root fillets where each bracing rib met the motor web left tangent
+# cusps (radius 0) on the rib-top outline, which TCS reads as sharp. Cut the last 8.0 mm of each rib back
+# from the web face (x = +/-37.0 to +/-45.0, flush, no overshoot) and round the new rib ends R 0.130 in.
+RIB_GAP_X = 37.0
+for sx in ([] if DROP_RIBS else (-1, 1)):
+    gx0 = RIB_GAP_X if sx > 0 else -XWI
+    ch = ch.cut(Bx(gx0, -8.5, FLOOR, XWI - RIB_GAP_X, 17.0, RIB_TOP - FLOOR + 0.05))
+rib_end_ok = 0
+for sx in ([] if DROP_RIBS else (-1, 1)):
+    for sy in (-1, 1):
+        try:
+            ch = ch.edges("|Z").edges(cq.selectors.NearestToPointSelector((sx * RIB_GAP_X, sy * 4.0, 10.2))).fillet(R14)
+            rib_end_ok += 1
+        except Exception as ex:
+            print("rib end fillet FAILED", sx, sy, ex)
+print("rib end fillets:", rib_end_ok, "/ 4")
+
+# Wheel-well outer corners (TCS Op1 corner fix): the 4 vertical edges where the well wall y = +/-18.5 meets the
+# round inner wall at (+/-90.78, +/-18.5) were sharp 103.9 degree concave corners. Fillet R 0.130 in.
+well_ok = 0
+for sx in (-1, 1):
+    for sy in (-1, 1):
+        wx = sx * math.sqrt(R_IN ** 2 - YWI ** 2)
+        try:
+            ch = ch.edges("|Z").edges(cq.selectors.NearestToPointSelector((wx, sy * YWI, 19.0))).fillet(R14)
+            well_ok += 1
+        except Exception as ex:
+            print("well outer corner fillet FAILED", sx, sy, ex)
+print("well outer corner fillets:", well_ok, "/ 4")
 
 # Hub motor mount holes: O8 shaft through, 4x O4.5 on 18.5 mm square, countersunk from below
 ch = ch.cut(C(4.0, -1, PAD_TOP + 2))
@@ -107,9 +155,10 @@ for x, y in [(MPAT,MPAT),(-MPAT,MPAT),(MPAT,-MPAT),(-MPAT,-MPAT)]:
     ch = ch.cut(cq.Workplane().circle(9.0/2.0).workplane(offset=(9.0-4.5)/2.0).circle(4.5/2.0).loft().translate((x,y,0)))
 
 # Lid M3 heat-set insert bores (6x O4.0 x 6.5 deep in outer wall)
-INS_ANG = [0, 75, 105, 180, 255, 285]
+INS_ANG = [75, 105, 255, 285]   # 4 diagonal lid bolts; side bolts replaced by seam-edge bolts below
 INS_R = R_OUT - WALL / 2.0
 INS = [(INS_R * math.cos(math.radians(a)), INS_R * math.sin(math.radians(a))) for a in INS_ANG]
+INS += [(sx * 95.30, sy * 10.00) for sx in (-1, 1) for sy in (-1, 1)]   # 2-piece lid seam bolts, R 95.825 BC
 for x, y in INS:
     ch = ch.cut(C(2.0, H - 6.5, 7.0, x, y))
 
@@ -166,6 +215,11 @@ for x, y in INS:
     lid = lid.cut(C(1.7, H - 1, LID_T + 2, x, y))
 SW = (0.0, -81.0)
 lid = lid.cut(C(6.35 / 2.0, H - 1, LID_T + 2, *SW))
+lid_full = lid
+lid_half_pos = lid.intersect(Bx(-R_OUT - 1, 0.0, H - 1, 2 * R_OUT + 2, R_OUT + 1, LID_T + 2))
+lid_half_neg = lid.intersect(Bx(-R_OUT - 1, -R_OUT - 1, H - 1, 2 * R_OUT + 2, R_OUT + 1, LID_T + 2))
+lid = cq.Workplane(obj=cq.Compound.makeCompound([lid_half_pos.val(), lid_half_neg.val()]))
+print("lid halves:", len(lid_half_pos.solids().vals()), len(lid_half_neg.solids().vals()), "vol mm3", round(lid_half_pos.val().Volume(),1), round(lid_half_neg.val().Volume(),1))
 
 # ---------------- BLADE + LARGE NEEDLE BEARING (JLCMC J-BCWE-K25X29X13) + THRUST STACK ----------------
 hL, hW = BLADE_L / 2.0, BLADE_W / 2.0
@@ -287,7 +341,7 @@ rho = {"uhmw": 0.94e-3, "ti": 4.43e-3, "st": 7.85e-3, "al": 2.81e-3, "tpu_print"
 pins_vol = sum(s.Volume() for s in pins_wp.solids().vals())
 m = {
     "chassis": ch.val().Volume() * rho["uhmw"],
-    "lid": lid.val().Volume() * rho["uhmw"],
+    "lid": lid.val().Volume() * rho["ti"],   # 2x 0.040 in Ti halves
     "skirt_print_40pct": skirt.val().Volume() * rho["tpu_print"],
     "skirt_solid": skirt.val().Volume() * rho["tpu_solid"],
     "pins_8x_ti": pins_vol * rho["ti"],
@@ -309,10 +363,12 @@ json.dump({"masses": m, "bought_fixed_g": bought_fixed, "bearings_g": bearings_g
 
 # Export STEPs
 cq.exporters.export(ch, "outd/chassis_uhmw_revD.step")
-cq.exporters.export(lid, "outd/lid_uhmw_revD.step")
+cq.exporters.export(lid_half_pos, "outd/lid_half_pos_ti_0p040in_revD.step")
+cq.exporters.export(lid_half_neg, "outd/lid_half_neg_ti_0p040in_revD.step")
 cq.exporters.export(skirt, "outd/skirt_tpu_revD.step")
 cq.exporters.export(blade_flat, "outd/blade_ti64_0p187in_revD.step")
-cq.exporters.export(blade_flat.section(), "outd/blade_ti64_0p187in_revD.dxf")
+# blade DXF is the clean 2D export from commit bdcc257; do not overwrite with section()
+# cq.exporters.export(blade_flat.section(), "outd/blade_ti64_0p187in_revD.dxf")
 cq.exporters.export(hub, "outd/blade_hub_hardened_steel_revD.step")
 cq.exporters.export(post_sleeve, "outd/bearing_post_sleeve_25mm_revD.step")
 cq.exporters.export(post_core, "outd/bearing_post_core_7075_revD.step")

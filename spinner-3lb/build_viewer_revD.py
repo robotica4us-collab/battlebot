@@ -60,7 +60,7 @@ def emit(name, shape, mat, ex, label, grp, tol=0.14, ang=0.35):
     OUT.append(dict(name=name, mat=mat, ex=[round(float(e),1) for e in ex], label=label, grp=grp, data=pack(shape, tol, ang)))
 
 emit('chassis', ch.val(), 'uhmw', (0,0,0), 'UHMW round chassis 198 mm (7.80 in) OD, 0.08 in clearance', 'chassis', 0.12, 0.28)
-emit('lid', lid.val(), 'uhmw', (0,0,75), 'UHMW lid 3/32 in (2.38 mm)', 'lid', 0.12, 0.28)
+emit('lid', lid.val(), 'ti', (0,0,75), 'Ti-6Al-4V lid, 2 mirrored halves 0.040 in (1.016 mm), split on Y=0, 8x M3', 'lid', 0.12, 0.28)
 emit('skirt', skirt.val(), 'skirt', (0,0,-40), 'TPU skirt 204 mm (8.03 in) OD, 3 mm wall, 31 mm tall, glued (no pin holes in chassis)', 'skirt', 0.15, 0.35)
 emit('blade', blade_pl.val(), 'ti', (0,0,58), 'Ti-6Al-4V blade 254 x 38 x 4.75 mm', 'blade')
 emit('hub', hub.val(), 'steel', (0,0,74), 'Hardened steel flanged blade hub (OD 33 x ID 29)', 'blade')

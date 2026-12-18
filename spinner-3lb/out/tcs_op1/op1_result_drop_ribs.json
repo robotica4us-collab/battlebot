@@ -1,0 +1,42 @@
+{
+ "step": "chassis_uhmw_revD.step",
+ "step_sha256": "e0b4eb71bad2ebb9c1b25534e817b97092db02d3a766cb9e6f870464e85f8afc",
+ "material": "plastic",
+ "stock_in": [
+  8.25,
+  8.25,
+  1.75
+ ],
+ "mode": "Op1 only (+Z, setup 1)",
+ "kernel_version": "0.2.0",
+ "suggest_summary": {
+  "add_op2": true,
+  "op2_required": false,
+  "available_setups": [
+   1
+  ],
+  "stock_in": [
+   8.3578,
+   10.0,
+   1.75
+  ],
+  "grip_depth_in": 0.2
+ },
+ "post_error": {
+  "type": "CamRefusal",
+  "code": "PLAN_POCKET_FLUTE_TOO_SHORT",
+  "msg": "The blind hole \u00d80.5906 in at X1.8583 Y-1.6535; \u00d80.5906 in at X1.8583 Y1.6535; \u00d80.5906 in at X-1.8583 Y-1.6535; \u00d80.5906 in at X-1.8583 Y1.6535; \u00d80.3150 in at X0.0000 Y0.0000; \u00d80.1969 in at X2.0217 Y-1.6535; \u00d80.1969 in at X2.0217 Y1.6535; \u00d80.1969 in at X-2.0217 Y-1.6535; \u00d80.1969 in at X-2.0217 Y1.6535; \u00d80.1772 in at X-0.3642 Y-0.3642; \u00d80.1772 in at X-0.3642 Y0.3642; \u00d80.1772 in at X0.3642 Y-0.3642; \u00d80.1772 in at X0.3642 Y0.3642; \u00d80.1575 in at X-3.7520 Y-0.3937; \u00d80.1575 in at X-3.7520 Y0.3937; \u00d80.1575 in at X-0.9764 Y-3.6441; \u00d80.1575 in at X-0.9764 Y3.6441; \u00d80.1575 in at X0.9764 Y-3.6441; \u00d80.1575 in at X0.9764 Y3.6441; \u00d80.1575 in at X3.7520 Y-0.3937; \u00d80.1575 in at X3.7520 Y0.3937; \u00d80.0945 in at X1.9882 Y-1.9041; \u00d80.0945 in at X1.9882 Y-1.9041; \u00d80.0945 in at X1.9882 Y-1.4030; \u00d80.0945 in at X1.9882 Y-1.4030; \u00d80.0945 in at X1.9882 Y1.4030; \u00d80.0945 in at X1.9882 Y1.4030; \u00d80.0945 in at X1.9882 Y1.9041; \u00d80.0945 in at X1.9882 Y1.9041; \u00d80.0945 in at X-1.9882 Y-1.9041; \u00d80.0945 in at X-1.9882 Y-1.9041; \u00d80.0945 in at X-1.9882 Y-1.4030; \u00d80.0945 in at X-1.9882 Y-1.4030; \u00d80.0945 in at X-1.9882 Y1.4030; \u00d80.0945 in at X-1.9882 Y1.4030; \u00d80.0945 in at X-1.9882 Y1.9041; \u00d80.0945 in at X-1.9882 Y1.9041 is 1.5000 in deep. Its opening is \u00d80.0945 in and fits T3 1/32 FLAT EM, but that mill has a 0.2500 in flute and does not reach the floor. A mill that fits the opening and has at least 1.5000 in of flute is needed; no NC was posted. Buy: 5/64 in flat end mill, flute length \u2265 1.5 in, price needed, or add an equivalent tool you have."
+ },
+ "post_tb": "kernel.PocketNoEntryError: PATH1_POCKET_NO_ENTRY: tool D0.1875 + radial stock 0.0000/side (keep 0.0948) does not fit the pocket; widest inscribed width 0.2649 (needs > 0.1895) - reduce stock or use a smaller tool\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/workspace/rebrand-timecamsi/repo/src/steve_desktop/cam_engine.py\", line 19688, in _program_part_impl\n    block = _call(kernel, \"emit_report\", _dumps(op1_job), HAAS_VF4)\n  File \"/workspace/rebrand-timecamsi/repo/src/steve_desktop/cam_engine.py\", line 1530, in _call\n    raise CamRefusal(code, plain) from exc\nsteve_desktop.cam_engine.CamRefusal: PATH1_POCKET_NO_ENTRY: tool D0.1875 + radial stock 0.0000/side (keep 0.0948) does not fit the pocket; widest inscribed width 0.2649 (needs > 0.1895) - reduce stock or use a smaller tool\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/workspace/spinner-3lb/revd/tcs/run_op1.py\", line 36, in <module>\n    r = cam_engine.program_part(step, op, kernel=kk)\n  File \"/workspace/rebrand-timecamsi/repo/src/steve_desktop/cam_engine.py\", line 17373, in program_part\n    run = _program_part_impl(work if (side or manual) else step, operator, kernel)\n  File \"/workspace/rebrand-timecamsi/repo/src/steve_desktop/cam_engine.py\", line 19733, in _program_part_impl\n    raise CamRefusal(code, message) from exc\nsteve_desktop.cam_engine.CamRefusal: The blind hole \u00d80.5906 in at X1.8583 Y-1.6535; \u00d80.5906 in at X1.8583 Y1.6535; \u00d80.5906 in at X-1.8583 Y-1.6535; \u00d80.5906 in at X-1.8583 Y1.6535; \u00d80.3150 in at X0.0000 Y0.0000; \u00d80.1969 in at X2.0217 Y-1.6535; \u00d80.1969 in at X2.0217 Y1.6535; \u00d80.1969 in at X-2.0217 Y-1.6535; \u00d80.1969 in at X-2.0217 Y1.6535; \u00d80.1772 in at X-0.3642 Y-0.3642; \u00d80.1772 in at X-0.3642 Y0.3642; \u00d80.1772 in at X0.3642 Y-0.3642; \u00d80.1772 in at X0.3642 Y0.3642; \u00d80.1575 in at X-3.7520 Y-0.3937; \u00d80.1575 in at X-3.7520 Y0.3937; \u00d80.1575 in at X-0.9764 Y-3.6441; \u00d80.1575 in at X-0.9764 Y3.6441; \u00d80.1575 in at X0.9764 Y-3.6441; \u00d80.1575 in at X0.9764 Y3.6441; \u00d80.1575 in at X3.7520 Y-0.3937; \u00d80.1575 in at X3.7520 Y0.3937; \u00d80.0945 in at X1.9882 Y-1.9041; \u00d80.0945 in at X1.9882 Y-1.9041; \u00d80.0945 in at X1.9882 Y-1.4030; \u00d80.0945 in at X1.9882 Y-1.4030; \u00d80.0945 in at X1.9882 Y1.4030; \u00d80.0945 in at X1.9882 Y1.4030; \u00d80.0945 in at X1.9882 Y1.9041; \u00d80.0945 in at X1.9882 Y1.9041; \u00d80.0945 in at X-1.9882 Y-1.9041; \u00d80.0945 in at X-1.9882 Y-1.9041; \u00d80.0945 in at X-1.9882 Y-1.4030; \u00d80.0945 in at X-1.9882 Y-1.4030; \u00d80.0945 in at X-1.9882 Y1.4030; \u00d80.0945 in at X-1.9882 Y1.4030; \u00d80.0945 in at X-1.9882 Y1.9041; \u00d80.0945 in at X-1.9882 Y1.9041 is 1.5000 in deep. Its opening is \u00d80.0945 in and fits T3 1/32 FLAT EM, but that mill has a 0.2500 in flute and does not reach the floor. A mill that fits the opening and has at least 1.5000 in of flute is needed; no NC was posted. Buy: 5/64 in flat end mill, flute length \u2265 1.5 in, price needed, or add an equivalent tool you have.\n",
+ "plan_filter_seen": [
+  [
+   44,
+   34
+  ],
+  [
+   56,
+   46
+  ]
+ ],
+ "post_secs": 163.8
+}

@@ -1,7 +1,7 @@
 {
  "masses": {
-  "chassis": 331.18352966258743,
-  "lid": 45.905375917046726,
+  "chassis": 328.66134350889524,
+  "lid": 92.2238894935632,
   "skirt_print_40pct": 46.980633178843185,
   "skirt_solid": 71.05820768300032,
   "pins_8x_ti": 0.0,
@@ -14,7 +14,7 @@
  },
  "bought_fixed_g": 607.75,
  "bearings_g": 23.4,
- "total_print_skirt_g": 1332.5,
- "total_solid_skirt_g": 1356.5,
+ "total_print_skirt_g": 1376.3,
+ "total_solid_skirt_g": 1400.3,
  "clashes": {}
 }

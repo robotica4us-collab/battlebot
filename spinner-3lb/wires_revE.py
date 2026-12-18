@@ -66,7 +66,7 @@ wire('w_sig_domB', [(17,-82.3,13.4),(17,-85.0,11.0),(12,-86.0,7.0)], 0.9, 'white
 parts = [("chassis",ch),("lid",lid),("skirt",skirt),("rotor",rotor),("base",base),("batt",batt),("xt30",xt30),("vortex",vortex),
          ("dominion",dominion),("rx",rx),("sw",sw),("blade",blade_pl),("plate",plate),("bolt",bolt)] + \
         [("gm%d"%i,g) for i,g in enumerate(gms)] + [("wh%d"%i,w) for i,w in enumerate(whs)] + [("whub%d"%i,u) for i,u in enumerate(whubs)] + \
-        [("gsh%d"%i,u) for i,u in enumerate(gshs)]
+        [("gsh%d"%i,u) for i,u in enumerate(gshs)] + [("dmm%d"%i,u) for i,u in enumerate(dm_mounts)]
 wbad = []; wnear = []
 for k, v in WR.items():
     ws = v['s'].val(); wb = ws.BoundingBox()

@@ -1,0 +1,31 @@
+{
+ "masses": {
+  "chassis": 317.696759495738,
+  "drive_mounts_4x_uhmw": 34.46778875892528,
+  "drive_mount_hardware_m3": 14.681689247424059,
+  "lid": 91.75443492888874,
+  "skirt_print_40pct": 46.980633178843185,
+  "skirt_solid": 71.05820768300032,
+  "pins_8x_ti": 0.0,
+  "blade": 185.35123124258467,
+  "clamp_plate_al": 5.622970382599272,
+  "shoulder_screw_washer_nut": 32.8580344939348
+ },
+ "bought_fixed_g": 607.75,
+ "total_print_skirt_g": 1337.2,
+ "total_solid_skirt_g": 1361.2,
+ "fits_mm": {
+  "blade above lid screw heads": 5.114000000000004,
+  "lugs inside lid opening": 4.0,
+  "M4 thread in motor (5.0 max)": 4.125,
+  "M5 thread in lugs": 7.2502,
+  "shoulder stops below nut (must be > 0)": 0.7749999999999915,
+  "thread past nut": 2.4000000000000057,
+  "screw head above belly": 12.568750000000001,
+  "lid screw tip above bore bottom": 1.5159999999999982,
+  "mount floor screw tip above bore bottom": 1.6999999999999993,
+  "mount floor CSK wall to wheel slot": 2.450000000000003,
+  "mount lid hole edge to cutout": 2.799999999999997
+ },
+ "clashes": {}
+}

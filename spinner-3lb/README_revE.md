@@ -33,8 +33,15 @@ https://repeat-robotics.com/cdn/shop/files/HUB-2812-v1.0.webp?v=1763694219&width
 - **XT30:** the XT30 pair moves from in front of the battery to beside its +X lead end (X 32.5..39.5, Y 63..77, Z 20..28), clear of the X = 45 web that continues forward of the front-right mount slot. The battery - lead runs forward from the XT30, across the front bay ahead of the battery, and back down the -X side.
 - **Clearances (CadQuery):** battery to front gearmotors 1.50 mm, to lid 1.90 mm, to inner wall 7.76 mm, to drive mounts 10.83 mm, to XT30 1.50 mm. XT30 to chassis 5.50 mm, to drive mounts 3.00 mm, to wall 6.32 mm, to lid 10.10 mm.
 
+## Blade leading-edge bevel (2026-12-18)
+- **What:** a 28 deg top-face single bevel on both leading edges, ground in-house by Cosmo after SendCutSend cuts the flat blank. A 0.028 in (0.711 mm) vertical land is left at the bottom of each leading edge, and the bevel runs 7.60 mm (0.299 in) back across the top face of the 0.187 in (4.75 mm) bar.
+- **Where:** from |X| = 40 mm out to the tips at |X| = 127 mm (87 mm per edge), clear of the 70 mm center hub (the R15 blend ends at |X| = 36.7 mm) and the 4x M5 holes (|X| = 22.4 mm).
+- **Spin and balance:** CCW viewed from above, so the leading edges are +Y on the +X wing and -Y on the -X wing. The bevel is 180 deg rotationally symmetric (symmetric-difference volume 0.0 mm3) and the blade center of mass stays at (0.000, 0.000) mm.
+- **Cut file:** `out/blade_ti64_0p187in_revE.dxf` and `oute/blade_ti64_0p187in_revE.dxf` are unchanged flat blank profiles. `oute/blade_ti64_0p187in_revE.step` and the assembly show the blade after beveling.
+- **Weight:** blade 185.35 g -> 173.53 g (-11.82 g). Robot 1,351.2 g -> **1,339.4 g of 1,361 g (21.6 g under)** with the 40% gyroid TPU skirt; 1,363.5 g with a 100% solid skirt.
+
 ## Weight
-**1,351.2 g of 1,361 g (9.8 g under)** with the GNB 1100 mAh 4S (88 g), titanium lid halves, 40% gyroid TPU skirt, all 4 UHMW drive mounts (`34.5 g`), and all 16x M3 inserts + 16x M3 tie-in screws (`14.7 g`). Before the battery change it was 1,337.2 g with the 650 mAh pack. Chassis UHMW went from 317.70 g to 315.75 g (-1.95 g) with the battery-bay floor relief. With a 100% solid TPU skirt: `1,375.3 g` (`14.3 g` over). Priced BOM lines: $402.73 (was $410.21).
+**1,339.4 g of 1,361 g (21.6 g under)** after the blade leading-edge bevel (1,351.2 g before it), with the GNB 1100 mAh 4S (88 g), titanium lid halves, 40% gyroid TPU skirt, all 4 UHMW drive mounts (`34.5 g`), and all 16x M3 inserts + 16x M3 tie-in screws (`14.7 g`). Before the battery change it was 1,337.2 g with the 650 mAh pack. Chassis UHMW went from 317.70 g to 315.75 g (-1.95 g) with the battery-bay floor relief. With a 100% solid TPU skirt: `1,363.5 g` (`2.5 g` over). Priced BOM lines: $402.73 (was $410.21).
 
 SendCutSend lists its 0.187 in titanium at +0.045/-0.010 in. At full plus tolerance the blade weighs 230 g instead of 185 g, so weigh the blade before spending the remaining margin.
 

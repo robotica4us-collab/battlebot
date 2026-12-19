@@ -360,6 +360,25 @@ def write_lid_half_dxf(src_revd_dxf, dst_path):
 blade_flat = plate_of(outline, BLADE_T).cut(plate_of(cutout, BLADE_T + 2).translate((0, 0, -1)))
 blade_pl = blade_flat.translate((0, 0, ZB))
 
+# Top-face leading-edge bevel (rev E, 2026-12-18). Cosmo grinds this in-house after SendCutSend cuts the flat blank,
+# so the blade DXF stays the flat blank. 28 deg single bevel on the top face, leaving a 0.028 in vertical land at the
+# bottom of each leading edge. Spin is CCW viewed from above, so the leading edges are +Y on the +X wing and -Y on the
+# -X wing (180 deg rotational symmetry, spin balance). The bevel runs from |X| = 40 mm (clear of the 70 mm hub and the
+# 4x M5 holes) out to the tips.
+BEV_ANG = 28.0; BEV_LAND = 0.028 * IN; BEV_X0 = 40.0
+BEV_RISE = BLADE_T - BEV_LAND
+BEV_RUN = BEV_RISE / math.tan(math.radians(BEV_ANG))     # ~7.60 mm back across the top face
+def _bev_cutter(sx):
+    # wedge removed above the bevel plane on the leading (+sx*Y) edge of the sx wing
+    y0 = hW; e = 2.0
+    pts = [(y0 + e, BEV_LAND), (y0, BEV_LAND), (y0 - BEV_RUN, BLADE_T), (y0 - BEV_RUN, BLADE_T + e), (y0 + e, BLADE_T + e)]
+    if sx < 0: pts = [(-y, z) for y, z in pts]
+    x0, x1 = (BEV_X0, hL + 5.0) if sx > 0 else (-(hL + 5.0), -BEV_X0)
+    return cq.Workplane("YZ").polyline(pts).close().extrude(-(x1 - x0)).translate((x1, 0, 0))
+blade_blank = blade_flat
+blade_flat = blade_blank.cut(_bev_cutter(1)).cut(_bev_cutter(-1))
+blade_pl = blade_flat.translate((0, 0, ZB))
+
 # ---------------- WEAPON MOTOR + HOLD-DOWN ----------------
 M5_XY = [(sx * HM_M5X, sy * HM_M5Y) for sx in (-1, 1) for sy in (-1, 1)]
 # Standing still: mount and center tube, and the motor's own top washer (Repeat: "washer must be installed")

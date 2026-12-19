@@ -7,7 +7,7 @@
   "skirt_print_40pct": 46.980633178843185,
   "skirt_solid": 71.05820768300032,
   "pins_8x_ti": 0.0,
-  "blade": 185.35123124258467,
+  "blade": 173.52870472873167,
   "clamp_plate_al": 5.622970382599272,
   "shoulder_screw_washer_nut": 32.8580344939348
  },
@@ -27,8 +27,8 @@
   "chassis": 5.5
  },
  "bought_fixed_g": 623.75,
- "total_print_skirt_g": 1351.2,
- "total_solid_skirt_g": 1375.3,
+ "total_print_skirt_g": 1339.4,
+ "total_solid_skirt_g": 1363.5,
  "fits_mm": {
   "blade above lid screw heads": 5.114000000000004,
   "lugs inside lid opening": 4.0,

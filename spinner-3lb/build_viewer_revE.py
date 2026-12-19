@@ -70,7 +70,7 @@ emit('dm_lid_screws', NW(dm_lscrews), 'steel', (0,0,82), '8x M3x6 BHCS tying Ti 
 emit('dm_floor_screws', NW(dm_fscrews), 'steel', (0,0,-24), '8x M3x10 flush FHCS tying UHMW floor to drive motor mounts', 'mounts', 0.2, 0.5)
 emit('lid', lid.val(), 'ti', (0,0,75), 'Ti-6Al-4V lid, 2 identical 0.040 in halves, 8x rim M3 + 8x drive-mount M3', 'lid', 0.12, 0.28)
 emit('skirt', skirt.val(), 'skirt', (0,0,-40), 'TPU skirt 204 mm OD, 3 mm wall, 31 mm tall, glued', 'skirt', 0.15, 0.35)
-emit('blade', blade_pl.val(), 'ti', (0,0,58), 'Ti-6Al-4V blade 254 x 38 x 4.75 mm (45.25 mm 2812 bore + key notches)', 'blade')
+emit('blade', blade_pl.val(), 'ti', (0,0,58), 'Ti-6Al-4V blade 254 x 38 x 4.75 mm (45.25 mm 2812 bore + key notches), 28 deg top-face bevel on both leading edges, 0.028 in land', 'blade')
 emit('rotor', rotor.val(), 'motorblack', (0,0,0), 'Repeat 2812 800kv hubmotor rotor', 'weapon')
 emit('motorbase', base.val(), 'motordark', (0,0,0), 'Repeat 2812 stator base', 'weapon')
 emit('clamp_plate', plate.val(), 'alu', (0,0,-28), '32 mm x 1/8 in Al weapon clamp plate', 'weapon')
